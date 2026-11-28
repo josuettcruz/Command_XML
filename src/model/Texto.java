@@ -4,8 +4,10 @@
  */
 package model;
 
+import file.Arq;
 import java.util.ArrayList;
 import java.util.List;
+import xml_mf.Action;
 
 /**
  *
@@ -1390,7 +1392,24 @@ public class Texto {
         
     }//Replace(String text, char[] from, char to, boolean RemoveEnd)
     
-    public static String FileAddress(String full_path)
-    {return Replace(full_path, new char[]{'\\','/'}, '\\', true);}
+    public static String FileAddress(String full_path){
+        
+        return Replace(full_path, new char[]{'\\','/'}, '\\', true);
+    
+    }//FileAddress(String full_path, boolean only_folder)
+    
+    public static boolean FileAddressExist(String full_path){
+        
+        if(Action.Local().equalsIgnoreCase(FileAddress(full_path))){
+            
+            return false;
+        
+        } else {//if(Action.Local().equalsIgnoreCase(FileAddress(full_path)))
+            
+            return Arq.Dir(FileAddress(full_path));
+            
+        }//if(Action.Local().equalsIgnoreCase(FileAddress(full_path)))
+    
+    }//FileAddressExist(String full_path)
     
 }//Texto
