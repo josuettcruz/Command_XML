@@ -1327,4 +1327,70 @@ public class Texto {
         
     }//substring(String text, char[] separator, boolean first)
     
-}//txt
+    public static String Replace(
+        String text,
+        char[] from,
+        char to,
+        boolean RemoveEnd
+    )
+    {
+        
+        if(text.length() > 1 && from.length > 1){
+            
+            var val = "";
+            var intern_val = "";
+            var insert = false;
+            
+            for(var x = 0; x < text.length(); x++){
+                
+                var y = 0;
+                var different_character = true;
+                
+                do{
+                    
+                    different_character = from[y] != text.charAt(x);
+                    
+                    y++;
+                    
+                }while(y > 0 && y < from.length && different_character);
+                
+                if(different_character){
+                    
+                    intern_val += text.charAt(x);
+                    
+                } else if(!intern_val.isBlank()){//if(different_character)
+                    
+                    if(insert){
+                        
+                        val += text.charAt(x);
+                        
+                    } else {//if(insert)
+                        
+                        insert = true;
+                        
+                    }//if(insert)
+                    
+                    val += intern_val;
+                    
+                    intern_val = "";
+                    
+                }//if(different_character)
+                
+            }//for(var x = 0; x < text.length(); x++)
+            
+            if(!RemoveEnd && !intern_val.isBlank()) val += intern_val;
+            
+            return val;
+            
+        } else {//if(text.length() > 1 && from.length >= 1)
+            
+            return "";
+            
+        }//if(text.length() > 1 && from.length > 1)
+        
+    }//Replace(String text, char[] from, char to, boolean RemoveEnd)
+    
+    public static String Arquivo(String full_path)
+    {return Replace(full_path, new char[]{'\\','/'}, '\\', true);}
+    
+}//Texto
