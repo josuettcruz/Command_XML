@@ -1390,7 +1390,7 @@ public class Texto {
         
     }//Replace(String text, char[] from, char to, boolean RemoveEnd)
     
-    public static String Arquivo(String full_path)
+    public static String FileAddress(String full_path)
     {return Replace(full_path, new char[]{'\\','/'}, '\\', true);}
     
 }//Texto
