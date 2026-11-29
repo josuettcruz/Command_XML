@@ -7,7 +7,6 @@ package model;
 import file.Arq;
 import java.util.ArrayList;
 import java.util.List;
-import xml_mf.Action;
 
 /**
  *
@@ -1329,87 +1328,149 @@ public class Texto {
         
     }//substring(String text, char[] separator, boolean first)
     
-    public static String Replace(
+    public static List<String> Split(
         String text,
-        char[] from,
-        char to,
-        boolean RemoveEnd
+        char[] split,
+        boolean InsertEnd
     )
     {
         
-        if(text.length() > 1 && from.length > 1){
+        List<String> value = new ArrayList();
+        
+        if(text.length() > 1 && split.length > 1){
             
-            var val = "";
-            var intern_val = "";
-            var insert = false;
+            var txt = "";
             
             for(var x = 0; x < text.length(); x++){
                 
                 var y = 0;
-                var different_character = true;
+                var character = false;
                 
                 do{
                     
-                    different_character = from[y] != text.charAt(x);
+                    character = split[y] == text.charAt(x);
                     
                     y++;
                     
-                }while(y > 0 && y < from.length && different_character);
+                }while(character == false && y > 0 && y < split.length);
                 
-                if(different_character){
+                if(character){
                     
-                    intern_val += text.charAt(x);
+                    if(!txt.isBlank()) value.add(txt);
                     
-                } else if(!intern_val.isBlank()){//if(different_character)
+                    txt = "";
                     
-                    if(insert){
-                        
-                        val += text.charAt(x);
-                        
-                    } else {//if(insert)
-                        
-                        insert = true;
-                        
-                    }//if(insert)
+                } else {//if(character)
                     
-                    val += intern_val;
+                    txt += text.charAt(x);
                     
-                    intern_val = "";
-                    
-                }//if(different_character)
+                }//if(character)
                 
             }//for(var x = 0; x < text.length(); x++)
             
-            if(!RemoveEnd && !intern_val.isBlank()) val += intern_val;
+            if(InsertEnd) value.add(txt);
             
-            return val;
-            
-        } else {//if(text.length() > 1 && from.length >= 1)
-            
-            return "";
-            
-        }//if(text.length() > 1 && from.length > 1)
+        }//if(text.length() > 1 && split.length > 1)
         
-    }//Replace(String text, char[] from, char to, boolean RemoveEnd)
-    
-    public static String FileAddress(String full_path){
+        return value;
         
-        return Replace(full_path, new char[]{'\\','/'}, '\\', true);
+    }//Split(String text, char[] split, boolean InsertEnd)
     
-    }//FileAddress(String full_path, boolean only_folder)
-    
-    public static boolean FileAddressExist(String full_path){
+    public static List<String> Split(
+        String text,
+        char split,
+        boolean InsertEnd
+    )
+    {
         
-        if(Action.Local().equalsIgnoreCase(FileAddress(full_path))){
-            
-            return false;
+        List<String> value = new ArrayList();
         
-        } else {//if(Action.Local().equalsIgnoreCase(FileAddress(full_path)))
+        if(text.length() > 1){
             
-            return Arq.Dir(FileAddress(full_path));
+            var txt = "";
             
-        }//if(Action.Local().equalsIgnoreCase(FileAddress(full_path)))
+            for(var x = 0; x < text.length(); x++){
+                
+                if(text.charAt(x) == split){
+                    
+                    if(!txt.isBlank()) value.add(txt);
+                    
+                    txt = "";
+                    
+                } else {//if(text.charAt(x) == split)
+                    
+                    txt += text.charAt(x);
+                    
+                }//if(text.charAt(x) == split)
+                
+            }//for(var x = 0; x < text.length(); x++)
+            
+            if(InsertEnd) value.add(txt);
+            
+        }//if(text.length() > 1)
+        
+        return value;
+        
+    }//Split(String text, char split, boolean InsertEnd)
     
-    }//FileAddressExist(String full_path)
+    public static String Join(List<String> text, String join){
+        
+        var value = "";
+        
+        if(text.size() > 1){
+            
+            List<String> demo = new ArrayList();
+            
+            for(String add : text){if(!add.isBlank()) {demo.add(add);}}
+            
+            if(demo.size() == 1) value = demo.get(0).trim();
+            
+            if(demo.size() > 1){
+                
+                var split = false;
+                
+                for(String add : demo){
+                    
+                    if(split){
+                        
+                        value += join;
+                        
+                    } else {//if(split)
+                        
+                        split = true;
+                        
+                    }//if(split)
+                    
+                    value += add.trim();
+                    
+                }//for(String add : demo)
+                
+            }//if(demo.size() > 1)
+            
+        }//if(demo.size() > 1)
+        
+        return value;
+        
+    }//Join(List<String> text, String split)
+    
+    public static String[] Converter(List<String> array){
+        
+        if(array.size() > 1){
+            
+            final var max = array.size();
+            
+            String[] value = new String[max];
+            
+            for(int i = 0; i < max; i++) value[i] = array.get(i);
+            
+            return value;
+            
+        } else {//if(array.size() > 1)
+            
+            return new String[] {};
+            
+        }//if(array.size() > 1)
+        
+    }//Converter(List<String> from)
     
 }//Texto

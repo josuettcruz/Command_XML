@@ -67,8 +67,6 @@ public class Action {
         
     }//xml_config()
     
-    public static String Local() {return Texto.FileAddress(xml_config());}
-    
     private static boolean xml_val() {return Arq.Dir(xml_config(), true);}
     
     private static xml_config xml()
