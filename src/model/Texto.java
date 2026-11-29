@@ -4,9 +4,9 @@
  */
 package model;
 
-import file.Arq;
-import java.util.ArrayList;
 import java.util.List;
+import java.util.ArrayList;
+import java.util.LinkedList;
 
 /**
  *
@@ -1328,14 +1328,15 @@ public class Texto {
         
     }//substring(String text, char[] separator, boolean first)
     
-    public static List<String> Split(
+    public static LinkedList<String> Split(
         String text,
         char[] split,
         boolean InsertEnd
     )
     {
         
-        List<String> value = new ArrayList();
+        //https://www.w3schools.com/java/java_linkedlist.asp
+        LinkedList<String> value = new LinkedList();
         
         if(text.length() > 1 && split.length > 1){
             
@@ -1356,7 +1357,9 @@ public class Texto {
                 
                 if(character){
                     
-                    if(!txt.isBlank()) value.add(txt);
+                    var doc = text(txt, false);
+                    
+                    if(!doc.isBlank()) value.addLast(doc);
                     
                     txt = "";
                     
@@ -1368,7 +1371,8 @@ public class Texto {
                 
             }//for(var x = 0; x < text.length(); x++)
             
-            if(InsertEnd) value.add(txt);
+            if(InsertEnd && !text(txt, false).isBlank())
+            {value.addLast(text(txt, false));}
             
         }//if(text.length() > 1 && split.length > 1)
         
@@ -1376,14 +1380,15 @@ public class Texto {
         
     }//Split(String text, char[] split, boolean InsertEnd)
     
-    public static List<String> Split(
+    public static LinkedList<String> Split(
         String text,
         char split,
         boolean InsertEnd
     )
     {
         
-        List<String> value = new ArrayList();
+        //https://www.w3schools.com/java/java_linkedlist.asp
+        LinkedList<String> value = new LinkedList();
         
         if(text.length() > 1){
             
@@ -1393,7 +1398,9 @@ public class Texto {
                 
                 if(text.charAt(x) == split){
                     
-                    if(!txt.isBlank()) value.add(txt);
+                    var doc = text(txt, false);
+                    
+                    if(!doc.isBlank()) value.addLast(doc);
                     
                     txt = "";
                     
@@ -1405,7 +1412,8 @@ public class Texto {
                 
             }//for(var x = 0; x < text.length(); x++)
             
-            if(InsertEnd) value.add(txt);
+            if(InsertEnd && !text(txt, false).isBlank())
+            {value.addLast(text(txt, false));}
             
         }//if(text.length() > 1)
         

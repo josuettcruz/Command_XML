@@ -30,15 +30,14 @@ public class Object_xml_document_one {
     private String one_line_text;
     private String one_line_link_name;
     
-    //Java LinkedList - -- Consulta na WEB
-    private LinkedList<Link> one_line_link_href;
     //https://www.w3schools.com/java/java_linkedlist.asp
+    private LinkedList<Link> one_line_link_href;
     
     private void initComponent(){
         
         this.one_line_text = "";
         this.one_line_link_name = "";
-        this.one_line_link_href = new LinkedList<>();
+        this.one_line_link_href = new LinkedList();
         
     }//initComponent()
     
