@@ -1352,7 +1352,7 @@ public class Texto {
                     
                     y++;
                     
-                }while(character == false && y > 0 && y < split.length);
+                }while(!character && y > 0 && y < split.length);
                 
                 if(character){
                     
@@ -1413,49 +1413,125 @@ public class Texto {
         
     }//Split(String text, char split, boolean InsertEnd)
     
-    public static String Join(List<String> text, String join){
+    public static String Join(List<String> value, String join){
         
-        var value = "";
+        var string = "";
+            
+        List<String> demo = new ArrayList();
         
-        if(text.size() > 1){
+        if(value.size() == 1){
             
-            List<String> demo = new ArrayList();
+            var add = text(value.get(0), false);
             
-            for(String add : text){if(!add.isBlank()) {demo.add(add);}}
+            if(!add.isBlank()) demo.add(add);
             
-            if(demo.size() == 1) value = demo.get(0).trim();
+        }//if(value.size() == 1)
+        
+        if(value.size() > 1){
             
-            if(demo.size() > 1){
+            for(String insert : value){
                 
-                var split = false;
+                var add = text(insert, false);
                 
-                for(String add : demo){
-                    
-                    if(split){
-                        
-                        value += join;
-                        
-                    } else {//if(split)
-                        
-                        split = true;
-                        
-                    }//if(split)
-                    
-                    value += add.trim();
-                    
-                }//for(String add : demo)
+                if(!add.isBlank()) demo.add(add);
                 
-            }//if(demo.size() > 1)
+            }//for(String insert : value)
+            
+        }//if(value.size() > 1)
+        
+        if(demo.size() == 1) string = demo.get(0);
+        
+        if(demo.size() > 1){
+            
+            var split = false;
+            
+            for(String insert : demo){
+                
+                if(split){
+                    
+                    string += join;
+                    
+                } else {//if(split)
+                    
+                    split = true;
+                    
+                }//if(split)
+                
+                string += insert;
+                
+            }//for(String insert : demo)
             
         }//if(demo.size() > 1)
         
-        return value;
+        return string;
         
-    }//Join(List<String> text, String split)
+    }//Join(List<String> value, String join)
+    
+    public static String Join(List<String> value, char join){
+        
+        var string = "";
+            
+        List<String> demo = new ArrayList();
+        
+        if(value.size() == 1){
+            
+            var add = text(remove(value.get(0), join), false);
+            
+            if(!add.isBlank()) demo.add(add);
+            
+        }//if(value.size() == 1)
+        
+        if(value.size() > 1){
+            
+            for(String insert : value){
+                
+                var add = text(remove(insert, join), false);
+                
+                if(!add.isBlank()) demo.add(add);
+                
+            }//for(String insert : value)
+            
+        }//if(value.size() > 1)
+        
+        if(demo.size() == 1) string = demo.get(0);
+        
+        if(demo.size() > 1){
+            
+            var split = false;
+            
+            for(String insert : demo){
+                
+                if(split){
+                    
+                    string += join;
+                    
+                } else {//if(split)
+                    
+                    split = true;
+                    
+                }//if(split)
+                
+                string += insert;
+                
+            }//for(String insert : demo)
+            
+        }//if(demo.size() > 1)
+        
+        return string;
+        
+    }//String Join(List<String> value, char join)
     
     public static String[] Converter(List<String> array){
         
-        if(array.size() > 1){
+        if(array.isEmpty()){
+            
+            return new String[] {};
+            
+        } else if(array.size() == 1){//if(array.size() > 1)
+            
+            return new String[] {array.get(0)};
+            
+        } else {//if(array.isEmpty())
             
             final var max = array.size();
             
@@ -1465,11 +1541,7 @@ public class Texto {
             
             return value;
             
-        } else {//if(array.size() > 1)
-            
-            return new String[] {};
-            
-        }//if(array.size() > 1)
+        }//if(array.isEmpty())
         
     }//Converter(List<String> from)
     
