@@ -443,7 +443,7 @@ public class config implements
                 
             }//case
             
-            case remove, delet, backspace ->{
+            case delet, backspace ->{
                 
                 var page = false;
                 var out = 0;
@@ -487,6 +487,8 @@ public class config implements
                 }//if(vol.size() > 1 && page)
                 
             }//case
+            
+            case remove -> this.Exit();
             
         }//switch(action)
         
