@@ -175,9 +175,25 @@ public class commit implements Painel_2{
             
             txt += arrow;
             
+            var space = false;
+            
             for(String doc : this.tema){
                 
-                if(doc.length() > 1) txt += this.option1_line(doc);
+                if(doc.length() > 1){
+                    
+                    if(space){
+                        
+                        txt += " ";
+                        
+                    } else {//if(space)
+                        
+                        space = true;
+                        
+                    }//if(space)
+                    
+                    txt += this.option1_line(doc);
+                    
+                }
                 
             }//for(String doc : this.tema)
             
