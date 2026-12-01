@@ -22,7 +22,7 @@ import java.util.List;
  *
  * @author josue
  */
-public class commit implements Painel_1Single, Painel_1Multiple{
+public class commit implements Painel_1Single, Painel_1Multiple, Painel_2{
     
     private final String base = "info";
     
@@ -865,5 +865,17 @@ public class commit implements Painel_1Single, Painel_1Multiple{
 
     @Override
     public Font FontTitle() {return new java.awt.Font("Impact", 0, 18);}
+
+    @Override
+    public boolean SelectionMultiple() {
+        return false;
+    }
+
+    @Override
+    public void Command(pag2 op, List<Domain> value) {
+        
+        // code
+        
+    }
     
 }//commit
