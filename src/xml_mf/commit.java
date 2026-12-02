@@ -602,11 +602,7 @@ public class commit implements Painel_2{
         var cod1 = phrase.equals("--");
         var cod2 = phrase.equals("-->");
         var cod3 = phrase.equals("->");
-        var cod4 = phrase.equals("//");
-        var cod5 = phrase.equals("/*");
-        var cod6 = phrase.equals("**");
-        var cod7 = phrase.equals("*/");
-        var cod = cod1 || cod2 || cod3 || cod4 || cod5 || cod6 || cod7;
+        var cod = cod1 || cod2 || cod3;
         
         var valid = ok && novalid == 1;
         
@@ -616,11 +612,7 @@ public class commit implements Painel_2{
     
     public boolean CharNull(String value){
         
-        if(value.isBlank()){
-            
-            return false;
-            
-        } else {//if(value.isBlank())
+        if(value.length() > 1){
             
             var cond = true;
             
@@ -628,7 +620,7 @@ public class commit implements Painel_2{
             
             do{
                 
-                final char[] option = {'_','-'};
+                final char[] option = {'_','-','\\','/','*'};
                 
                 var y = 0;
                 var loop = true;
@@ -649,7 +641,11 @@ public class commit implements Painel_2{
             
             return cond;
             
-        }//if(value.isBlank())
+        } else {//if(value.length() > 1)
+            
+            return false;
+            
+        }//if(value.length() > 1)
         
     }//CharNull(String value)
     
@@ -671,7 +667,7 @@ public class commit implements Painel_2{
                 
                 final var txt = this.tema.get(insert);
                 
-                if(multi_space && txt.length() > 1){
+                if(multi_space && !txt.isBlank()){
                     
                     var i = 0;
                     var loop = true;
@@ -692,7 +688,7 @@ public class commit implements Painel_2{
                         
                     }while(loop && i > 0 && i < txt.length());
                     
-                }//if(multi_space)
+                }//if(multi_space && !txt.isBlank())
                 
                 if(Texto.text(txt).length() > 1){
                     
@@ -705,16 +701,6 @@ public class commit implements Painel_2{
                         var space = false;
                         
                         for(String t : tem){
-                            
-                            if(space){
-                                
-                                add += " ";
-                                
-                            } else {//if(space)
-                                
-                                space = true;
-                                
-                            }//if(space)
                             
                             if(this.line(t)){
                                 
@@ -739,6 +725,16 @@ public class commit implements Painel_2{
                                 multi_space = true;
                                 
                             } else {//if(this.line(t))
+                                
+                                if(space){
+                                    
+                                    add += " ";
+                                    
+                                } else {//if(space)
+                                    
+                                    space = true;
+                                    
+                                }//if(space)
                                 
                                 add += t;
                                 multi_space = true;
