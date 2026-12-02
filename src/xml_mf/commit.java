@@ -602,13 +602,259 @@ public class commit implements Painel_2{
         var cod1 = phrase.equals("--");
         var cod2 = phrase.equals("-->");
         var cod3 = phrase.equals("->");
-        var cod = cod1 || cod2 || cod3;
+        var cod4 = phrase.equals("//");
+        var cod5 = phrase.equals("/*");
+        var cod6 = phrase.equals("**");
+        var cod7 = phrase.equals("*/");
+        var cod = cod1 || cod2 || cod3 || cod4 || cod5 || cod6 || cod7;
         
         var valid = ok && novalid == 1;
         
         return cod ? true : valid;
         
     }//line(String phrase)
+    
+    private void option3(){
+        
+        List<String> text = new ArrayList();
+        
+        if(this.tema.size() == 1)
+        {if(Texto.text(this.tema.get(0)).length() > 1)
+        {text.add(this.tema.get(0));}}
+        
+        if(this.tema.size() > 1){
+            
+            for(String txt : this.tema)
+            {if(Texto.text(txt).length() > 1) text.add(txt);}
+            
+        }//if(this.tema.size() > 1)
+        
+        if(text.isEmpty()){
+            
+            this.Exit(false);
+            
+        } else {//if(text.isEmpty())
+            
+            List<String> arqv = new ArrayList();
+            
+            var x = 0;
+            
+            do{
+                
+                var txt = "";
+                
+                var t = text.get(x);
+                
+                if(!t.isBlank()){
+                    
+                    var y = 0;
+                    
+                    var space = 0;
+                    var no_letter = true;
+                    
+                    do{
+                        
+                        switch(t.charAt(y)){
+                            
+                            case ' ' ->{if(no_letter) space++;}
+                            
+                            default -> no_letter = false;
+                            
+                        }//switch(t.charAt(y))
+                        
+                        y++;
+                        
+                    }while(y > 0 && y < t.length());
+                    
+                    var space_into = true;
+                    
+                    var tem = Texto.phrase(t);
+                    
+                    if(!tem.isEmpty()){
+                        
+                        y = 0;
+                        
+                        do{
+                            
+                            var g = tem.get(y);
+                            
+                            if(txt.isBlank() && space_into && space > 0){
+                                
+                                txt += " ".repeat(space);
+                                space = 0;
+                            
+                            }//if(txt.isBlank() && space_into && space > 0)
+                            
+                            if(!txt.isBlank()) txt += " ";
+                            
+                            if(this.line(g)){
+                                
+                                if(!txt.isBlank()){
+                                    
+                                    arqv.add(txt);
+                                    
+                                    space_into = false;
+                                    
+                                    txt = "";
+                                    
+                                }//if(!txt.isBlank())
+                                
+                            } else {//if(this.line(g))
+                                
+                                var insert = true;
+                                
+                                var cond1 = y == tem.size()-1;
+                                var cond2 = x == text.size()-1;
+                                
+                                if(cond1 && cond2){
+                                    
+                                    txt += Texto.remove(g, '"');
+                                    
+                                } else {//if(cond1 && cond2)
+                                    
+                                    txt += g;
+                                    
+                                }//if(cond1 && cond2)
+                                
+                                space_into = true;
+                                
+                            }//if(this.line(g))
+                            
+                            y++;
+                            
+                        }while(y > 0 && y < tem.size());
+                        
+                    }//if(!tem.isEmpty())
+                    
+                }//if(!t).isBlank())
+                
+                if(!txt.isBlank()) arqv.add(txt);
+                
+                x++;
+                
+            }while(x > 0 && x < text.size());
+            
+            final var ext = ".txt";
+            
+            List<String> f = new ArrayList();
+            
+            if(Arq.Dir("README.md", false))
+            {f.addAll(Arq.Folder("README.md"));}
+            
+            if(f.isEmpty())
+            {if(Arq.Dir("README.MD", false))
+            {f.addAll(Arq.Folder("README.MD"));}}
+            
+            var arqs = "";
+            
+            if(f.size() > 1){
+                
+                var mod = "";
+                
+                final String[] win = {"c:","users","","documents"};
+                
+                var i = 0;
+                var loop = true;
+                
+                do{
+                    
+                    var option1 = f.get(i).equalsIgnoreCase(win[i]);
+                    
+                    var option2 = win[i].isBlank();
+                    
+                    if(option1 || option2){
+                        
+                        mod += f.get(i);
+                        mod += "\\";
+                        
+                    } else {//if(option1 || option2)
+                        
+                        loop = false;
+                        
+                    }//if(option1 || option2)
+                    
+                    i++;
+                    
+                }while(loop && i > 0 && i < f.size() && i < win.length);
+                
+                if(Arq.Dir(mod)){
+                    
+                    System.out.println(mod);
+                    System.out.println(Arq.Files("README.md"));
+                    System.out.println(Arq.Files("README.MD"));
+                    arqs += mod;
+                    
+                }
+                
+            }//if(f.size() > 1)
+            
+            if(arqs.isBlank() && Reg.java) arqs += "..\\";
+            
+            arqs += new Data().Load();
+            arqs += "_";
+            
+            Hora hs = new Hora(true);
+            
+            arqs += Reg.Numb(hs.Hour());
+            arqs += "-";
+            arqs += Reg.Numb(hs.Min());
+            
+            if(Arq.Dir(arqs + ext, false)){
+                
+                arqs += "-";
+                arqs += Reg.Numb(hs.Min());
+                
+            }//if(Arq.Dir(arqs + ".txt", false))
+            
+            arqs += ext;
+            
+            Exec save = new Arq(arqs).Save(arqv);
+            
+            if(save.Val()){
+                
+                System.out.println(Arq.Files(arqs));
+                
+                if(!arqv.isEmpty()){
+                    
+                    var i = 0;
+                    
+                    do{
+                        
+                        System.out.print(Reg.Numb(i+1, arqv.size(), "-"));
+                        
+                        var tct = Texto.text(arqv.get(i));
+                        
+                        if(tct.isBlank()){
+                            
+                            System.out.println(" -");
+                            
+                        } else {//if(tct.isBlank())
+                            
+                            System.out.print(" - ");
+                            System.out.println(tct);
+                            
+                        }//if(tct.isBlank())
+                        
+                        i++;
+                        
+                    }while(i > 0 && i < arqv.size());
+                    
+                }
+                
+                Exit(true);
+                
+            } else {//if(save.Val())
+                
+                System.err.println(save.Type());
+                System.err.println(save.Message());
+                
+                System.exit(0);
+                
+            }//if(save.Val())
+            
+        }//if(text.isEmpty())
+        
+    }//option3()
     
     private void Export(Domain option){
         
@@ -618,7 +864,9 @@ public class commit implements Painel_2{
             
             case 2 -> this.option2();
             
-            case 3 -> this.Exit(false);
+            case 3 -> this.option3();
+            
+            case 4 -> this.Exit(false);
             
         }//switch(option.index())
         
@@ -635,6 +883,7 @@ public class commit implements Painel_2{
         
         d.add(new Domain(1,"Criar git COMMIT"));
         d.add(new Domain(2,"Criar comentário!"));
+        d.add(new Domain(3,"Criar arquivo de texto"));
         d.add(new Domain(3,"Sair"));
         
         return d;
