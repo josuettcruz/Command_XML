@@ -18,7 +18,7 @@ public class Texto {
         
         var txt = "";
         
-        if(text.length() > 1){
+        if(text.length() >= 1){
             
             var line = false;
             var space = false;
@@ -85,7 +85,7 @@ public class Texto {
                 
             }//for(int i = 0; i < text.length(); i++)
             
-        }//if(text.length() > 1)
+        }//if(text.length() >= 1)
         
         return txt;
         
@@ -95,7 +95,7 @@ public class Texto {
         
         var value = "";
         
-        if(text.length() > 1 && exclude.length > 1){
+        if(text.length() >= 1 && exclude.length > 1){
             
             final var space = " ";
             
@@ -143,7 +143,7 @@ public class Texto {
             
             value = text(val, true);
         
-        }//if(text.length() > 1 && exclude.length > 1)
+        }//if(text.length() >= 1 && exclude.length > 1)
         
         return value;
         
@@ -161,7 +161,7 @@ public class Texto {
         
         List<String> tem = new ArrayList();
         
-        if(text.length() > 1){
+        if(text.length() >= 1){
             
             var txt = "";
             var space = false;
@@ -220,7 +220,7 @@ public class Texto {
             
             if(space) tem.add(txt);
             
-        }//if(text.length() > 1)
+        }//if(text.length() >= 1)
         
         //if(tem.isEmpty()) tem.add("");
         
@@ -232,7 +232,7 @@ public class Texto {
         
         var value = new ArrayList();
         
-        if(text.length() > 1 && exclude.length > 1){
+        if(text.length() >= 1 && exclude.length > 1){
             
             final var space = " ";
             
@@ -280,7 +280,7 @@ public class Texto {
             
             value.addAll(phrase(val, true));
         
-        }//if(text.length() > 1 && exclude.length > 1)
+        }//if(text.length() >= 1 && exclude.length > 1)
         
         return value;
         
@@ -1139,7 +1139,7 @@ public class Texto {
     
     public static String remove(String txt, char remove){
         
-        if(txt.length() > 1){
+        if(txt.length() >= 1){
             
             var value = "";
             
@@ -1153,9 +1153,9 @@ public class Texto {
             
         } else {//if(txt.length() > 1)
             
-            return "null";
+            return "Texto.remove(String txt, char remove)";
             
-        }//if(txt.length() > 1)
+        }//if(txt.length() >= 1)
         
     }//remove(String txt, char remove)
     
