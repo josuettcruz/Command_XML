@@ -661,44 +661,17 @@ public class commit implements Painel_2{
             
             var add = "";
             
-            var multi_space = false;
-            
             for(var insert = 0; insert < this.tema.size(); insert++){
                 
                 final var txt = this.tema.get(insert);
                 
-                if(multi_space && !txt.isBlank()){
-                    
-                    var i = 0;
-                    var loop = true;
-                    
-                    do{
-                        
-                        if(txt.charAt(i) == ' '){
-                            
-                            add += " ";
-                            
-                        } else {//if(txt.charAt(i) == ' ')
-                            
-                            loop = false;
-                            
-                        }//if(txt.charAt(i) == ' ')
-                        
-                        i++;
-                        
-                    }while(loop && i > 0 && i < txt.length());
-                    
-                }//if(multi_space && !txt.isBlank())
-                
                 if(Texto.text(txt).length() > 1){
                     
-                    var tem = Texto.phrase(txt, true);
+                    var tem = Texto.phrase(txt, new char[]{'_','|','@','#'});
                     
                     if(tem.size() == 1) text.add(tem.get(0));
                     
                     if(tem.size() > 1){
-                        
-                        var space = false;
                         
                         for(String t : tem){
                             
@@ -711,8 +684,6 @@ public class commit implements Painel_2{
                                     
                                 }//if(!add.isBlank())
                                 
-                                multi_space = false;
-                                
                             } else if(this.CharNull(t)){//if(this.line(t))
                                 
                                 if(!add.isBlank()){
@@ -722,22 +693,11 @@ public class commit implements Painel_2{
                                     
                                 }//if(!add.isBlank())
                                 
-                                multi_space = true;
-                                
                             } else {//if(this.line(t))
                                 
-                                if(space){
-                                    
-                                    add += " ";
-                                    
-                                } else {//if(space)
-                                    
-                                    space = true;
-                                    
-                                }//if(space)
+                                if(!add.isBlank()) add += " ";
                                 
                                 add += t;
-                                multi_space = true;
                                 
                             }//if(this.line(t))
                             
@@ -758,8 +718,6 @@ public class commit implements Painel_2{
                         text.add(add);
                         
                     }//if(insert == this.tema.size()-1)
-                    
-                    add = "";
                     
                 }//if(!add.isBlank())
             

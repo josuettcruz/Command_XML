@@ -172,8 +172,17 @@ public class Action {
             controller.p1s(new config());
             
         }//if(xml().Windows() && !Doc().isEmpty() && Arq.Dir(xml_config(), false))
+        
+        /* Aviso!                                               **
+        ** linhas de código à baixo                             **
+        ** deverão ser preservadas.                             **
+        ** ---------------------------------------------------- **
+        ** Pois elas deverão retornar                           **
+        ** assim que a função:                                  **
+        ** "public static void folder xml submit(String input)" **
+        ** Tiver a sua linha de código escrita.                 **
             
-        /*Arq a = new Arq(xml_config());
+        Arq a = new Arq(xml_config());
         
         if(a.Val()){
             
@@ -213,9 +222,14 @@ public class Action {
             
         }//if(a.Val())
         
-        /* As funções referentes  **
-        ** à classe "FOLDER XML'  **
-        ** precisará ser refeita. */
+        ** Aviso!                                               **
+        ** linhas de código à cima                              **
+        ** deverão ser preservadas.                             **
+        ** ---------------------------------------------------- **
+        ** Pois elas deverão retornar                           **
+        ** assim que a função:                                  **
+        ** "public static void folder xml submit(String input)" **
+        ** Tiver a sua linha de código escrita.                 */
         
     }//Init()
     
