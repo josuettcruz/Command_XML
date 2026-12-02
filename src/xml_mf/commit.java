@@ -56,6 +56,8 @@ public class commit implements Painel_2{
     
     private String option1_line(String text){
         
+        final var quot = "\\\"";
+        
         var txt = "";
         
         var tem = Texto.phrase(text, true);
@@ -64,11 +66,23 @@ public class commit implements Painel_2{
             
             var doc = tem.get(0);
             
-            var cod = new Link(doc);
+            var lnk = new Link(doc);
             
-            if(cod.Val()){
+            if(lnk.Val()){
                 
-                txt += cod.page(true);
+                    txt += quot;
+                    
+                    if(lnk.dat(false).length() > 5){
+                        
+                        txt += lnk.dat(false);
+                        
+                    } else {//if(lnk.dat(false).length() > 5)
+                        
+                        txt += lnk.page(true);
+                        
+                    }//if(lnk.dat(false).length() > 5)
+                    
+                    txt += quot;
                 
             } else {//if(cod.Val())
                 
@@ -101,8 +115,6 @@ public class commit implements Painel_2{
         
         if(tem.size() > 1){
             
-            final var quot = "\\\"";
-            
             var space = false;
             
             var amp = false;
@@ -119,11 +131,23 @@ public class commit implements Painel_2{
                     
                 }//if(space)
                 
-                var cod = new Link(doc);
+                var lnk = new Link(doc);
                 
-                if(cod.Val()){
+                if(lnk.Val()){
                     
-                    txt += cod.page(true);
+                    txt += quot;
+                    
+                    if(lnk.dat(false).length() > 5){
+                        
+                        txt += lnk.dat(false);
+                        
+                    } else {//if(lnk.dat(false).length() > 5)
+                        
+                        txt += lnk.page(true);
+                        
+                    }//if(lnk.dat(false).length() > 5)
+                    
+                    txt += quot;
                     
                 } else if(Texto.text(doc, new char[]{'\'','"'}).isBlank()){
                     
@@ -215,6 +239,26 @@ public class commit implements Painel_2{
     
     private void option1(){
         
+        List<String> text = new ArrayList();
+        
+        if(this.tema.size() == 1){
+            
+            var txt = this.tema.get(0);
+            
+            if(Texto.text(txt).length() > 1) text.add(txt);
+            
+        }//if(this.tema.size() == 1)
+        
+        if(this.tema.size() > 1){
+            
+            for(String txt : this.tema){
+                
+                if(Texto.text(txt).length() > 1) text.add(txt);
+                
+            }//for(String txt : this.tema)
+            
+        }//if(this.tema.size() > 1)
+        
         final var arrow = " -- Nesse COMMIT --> ";
         
         var txt = "git commit -m \"";
@@ -238,15 +282,15 @@ public class commit implements Painel_2{
             
         }//if(Hora.code(21, 0, 0, true))
         
-        if(this.tema.size() == 1){
+        if(text.size() == 1){
             
             txt += arrow;
             
             txt += this.option1_line(this.tema.get(0));
             
-        }//if(this.tema.size() == 1)
+        }//if(text.size() == 1)
         
-        if(this.tema.size() > 1){
+        if(text.size() > 1){
             
             txt += arrow;
             
@@ -272,7 +316,7 @@ public class commit implements Painel_2{
                 
             }//for(String doc : this.tema)
             
-        }//if(this.tema.size() > 1)
+        }//if(text.size() > 1)
         
         txt += "\"";
         
@@ -331,6 +375,197 @@ public class commit implements Painel_2{
         
     }//option1()
     
+    private String option2_line(String line){
+        
+        if(line.length() > 1){
+            
+            var txt = "";
+            
+            var space = 0;
+            
+            var com = false;
+            var con = true;
+            
+            for(var i = 0; i < line.length(); i++){
+                
+                switch(line.charAt(i)){
+                    
+                    case ' ', '_' -> space++;
+                    
+                    case '/', '\\' -> {
+                        
+                        if(com){
+                            
+                            txt += line.charAt(i);
+                            con = false;
+                            
+                        }//if(com)
+                        
+                    }//case '/', '\\'
+                    
+                    case '*' -> {
+                        
+                        if(con){
+                            
+                            txt += "*";
+                            com = false;
+                            
+                        }//if(con)
+                    
+                    }//case '*'
+                    
+                    default ->{
+                        
+                        if(space > 0){
+                            
+                            txt += " ".repeat(space);
+                            
+                            space = 0;
+                            
+                            com = false;
+                            
+                        } else {//if(space > 0)
+                            
+                            com = true;
+                            
+                        }//if(space > 0)
+                        
+                        txt += line.charAt(i);
+                        con = true;
+                        
+                    }//default
+                    
+                }//switch(line.charAt(i))
+                
+            }//for(var i = 0; i < line.length(); i++)
+            
+            return txt;
+            
+        } else if(line.length() == 1){//if(line.length() > 1)
+            
+            return line;
+            
+        } else {//if(line.length() > 1)
+            
+            return "";
+            
+        }//if(line.length() > 1)
+        
+    }//option2_line(String line)
+    
+    private void option2(){
+        
+        List<String> text = new ArrayList();
+        
+        if(this.tema.size() == 1){
+            
+            var txt = this.tema.get(0);
+            
+            if(Texto.text(txt).length() > 1) text.add(option2_line(txt));
+            
+        }//if(this.tema.size() == 1)
+        
+        if(tema.size() > 1){
+            
+            var line_blank = false;
+            
+            for(String txt : this.tema){
+                
+                if(Texto.text(txt).length() > 1){
+                    
+                    if(line_blank){
+                        
+                        text.add("");
+                        line_blank = false;
+                        
+                    }//if(line_blank)
+                    
+                    text.add(option2_line(txt));
+                    
+                } else {//if(Texto.text(txt).length() > 1)
+                    
+                    line_blank = true;
+                    
+                }//if(Texto.text(txt).length() > 1)
+                
+            }//for(String txt : this.tema)
+            
+        }//if(tema.size() > 1)
+        
+        var val = "";
+        
+        if(text.size() == 1){
+            
+            val += "//";
+            val += Texto.text(text.get(0));
+            
+        }//if(text.size() == 1)
+        
+        if(text.size() > 1){
+            
+            var max = 0;
+            
+            for(String t : text){{if(t.length() > max) max = t.length();}}
+            
+            for(var i = 0; i < text.size(); i++){
+                
+                if(i == 0){
+                    
+                    val += "/*";
+                    
+                } else {//if(i == 0)
+                    
+                    val += "\n**";
+                    
+                }//if(i == 0)
+                
+                val += " ";
+                
+                String txt1;
+                String txt2;
+                
+                if(text.get(i).isBlank()){
+                    
+                    txt1 = "-".repeat(max);
+                    
+                } else {//if(text.get(i).isBlank())
+                    
+                    txt1 = text.get(i);
+                    
+                }//if(text.get(i).isBlank())
+                
+                if(i == text.size()-1){
+                    
+                    txt2 = "*/";
+                    
+                } else {//if(i == text.size()-1)
+                    
+                    txt2 = "**";
+                    
+                }//if(i == text.size()-1)
+                
+                val += Reg.Tab(txt1, txt2, max+1);
+                
+            }//for(var i = 0; i < text.size(); i++)
+            
+        }//if(text.size() > 1)
+        
+        if(val.length() > 1){
+            
+            if(Reg.coppy(val)){
+                
+                String[] println = val.split("\n");
+                
+                for(String print : println) System.out.println(print);
+                
+            }//if(Reg.coppy(val))
+            
+        }//if(val.length() > 1)
+        
+        this.Exit(true);
+        
+    }//option2()
+    
     private boolean line(String phrase){
         
         var ok = false;
@@ -381,7 +616,9 @@ public class commit implements Painel_2{
             
             case 1 -> this.option1();
             
-            case 2 -> this.Exit(false);
+            case 2 -> this.option2();
+            
+            case 3 -> this.Exit(false);
             
         }//switch(option.index())
         
@@ -397,7 +634,8 @@ public class commit implements Painel_2{
         List<Domain> d = new ArrayList();
         
         d.add(new Domain(1,"Criar git COMMIT"));
-        d.add(new Domain(2,"Sair"));
+        d.add(new Domain(2,"Criar comentário!"));
+        d.add(new Domain(3,"Sair"));
         
         return d;
         
