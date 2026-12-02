@@ -614,18 +614,160 @@ public class commit implements Painel_2{
         
     }//line(String phrase)
     
+    public boolean CharNull(String value){
+        
+        if(value.isBlank()){
+            
+            return false;
+            
+        } else {//if(value.isBlank())
+            
+            var cond = true;
+            
+            var x = 0;
+            
+            do{
+                
+                final char[] option = {'_','-'};
+                
+                var y = 0;
+                var loop = true;
+                
+                do{
+                    
+                    loop = option[y] != value.charAt(x);
+                    
+                    y++;
+                    
+                }while(loop && y > 0 && y < option.length);
+                
+                if(loop) cond = false;
+                
+                x++;
+                
+            }while(cond && x > 0 && x < value.length());
+            
+            return cond;
+            
+        }//if(value.isBlank())
+        
+    }//CharNull(String value)
+    
     private void option3(){
         
         List<String> text = new ArrayList();
         
         if(this.tema.size() == 1)
         {if(Texto.text(this.tema.get(0)).length() > 1)
-        {text.add(this.tema.get(0));}}
+        {text.add(Texto.text(this.tema.get(0), new char[]{'_','|'}));}}
         
         if(this.tema.size() > 1){
             
-            for(String txt : this.tema)
-            {if(Texto.text(txt).length() > 1) text.add(txt);}
+            var add = "";
+            
+            var multi_space = false;
+            
+            for(var insert = 0; insert < this.tema.size(); insert++){
+                
+                final var txt = this.tema.get(insert);
+                
+                if(multi_space && txt.length() > 1){
+                    
+                    var i = 0;
+                    var loop = true;
+                    
+                    do{
+                        
+                        if(txt.charAt(i) == ' '){
+                            
+                            add += " ";
+                            
+                        } else {//if(txt.charAt(i) == ' ')
+                            
+                            loop = false;
+                            
+                        }//if(txt.charAt(i) == ' ')
+                        
+                        i++;
+                        
+                    }while(loop && i > 0 && i < txt.length());
+                    
+                }//if(multi_space)
+                
+                if(Texto.text(txt).length() > 1){
+                    
+                    var tem = Texto.phrase(txt);
+                    
+                    if(tem.size() == 1) text.add(tem.get(0));
+                    
+                    if(tem.size() > 1){
+                        
+                        var space = false;
+                        
+                        for(String t : tem){
+                            
+                            if(space){
+                                
+                                add += " ";
+                                
+                            } else {//if(space)
+                                
+                                space = true;
+                                
+                            }//if(space)
+                            
+                            if(this.line(t)){
+                                
+                                if(!add.isBlank()){
+                                    
+                                    text.add(add);
+                                    add = "";
+                                    
+                                }//if(!add.isBlank())
+                                
+                                multi_space = false;
+                                
+                            } else if(this.CharNull(t)){//if(this.line(t))
+                                
+                                if(!add.isBlank()){
+                                    
+                                    text.add(add);
+                                    add = "";
+                                    
+                                }//if(!add.isBlank())
+                                
+                                multi_space = true;
+                                
+                            } else {//if(this.line(t))
+                                
+                                add += t;
+                                multi_space = true;
+                                
+                            }//if(this.line(t))
+                            
+                        }//for(String t : tem)
+                        
+                    }//if(tem.size() > 1)
+                
+                }//if(Texto.text(txt).length() > 1)
+                
+                if(!add.isBlank()){
+                    
+                    if(insert == this.tema.size()-1){
+                        
+                        text.add(Texto.remove(add, '"'));
+                        
+                    } else {//if(insert == this.tema.size()-1)
+                        
+                        text.add(add);
+                        
+                    }//if(insert == this.tema.size()-1)
+                    
+                    add = "";
+                    
+                }//if(!add.isBlank())
+            
+            }//for(var insert = 0; insert < this.tema.size(); insert++)
             
         }//if(this.tema.size() > 1)
         
@@ -634,105 +776,6 @@ public class commit implements Painel_2{
             this.Exit(false);
             
         } else {//if(text.isEmpty())
-            
-            List<String> arqv = new ArrayList();
-            
-            var x = 0;
-            
-            do{
-                
-                var txt = "";
-                
-                var t = text.get(x);
-                
-                if(!t.isBlank()){
-                    
-                    var y = 0;
-                    
-                    var space = 0;
-                    var no_letter = true;
-                    
-                    do{
-                        
-                        switch(t.charAt(y)){
-                            
-                            case ' ' ->{if(no_letter) space++;}
-                            
-                            default -> no_letter = false;
-                            
-                        }//switch(t.charAt(y))
-                        
-                        y++;
-                        
-                    }while(y > 0 && y < t.length());
-                    
-                    var space_into = true;
-                    
-                    var tem = Texto.phrase(t);
-                    
-                    if(!tem.isEmpty()){
-                        
-                        y = 0;
-                        
-                        do{
-                            
-                            var g = tem.get(y);
-                            
-                            if(txt.isBlank() && space_into && space > 0){
-                                
-                                txt += " ".repeat(space);
-                                space = 0;
-                            
-                            }//if(txt.isBlank() && space_into && space > 0)
-                            
-                            if(!txt.isBlank()) txt += " ";
-                            
-                            if(this.line(g)){
-                                
-                                if(!txt.isBlank()){
-                                    
-                                    arqv.add(txt);
-                                    
-                                    space_into = false;
-                                    
-                                    txt = "";
-                                    
-                                }//if(!txt.isBlank())
-                                
-                            } else {//if(this.line(g))
-                                
-                                var insert = true;
-                                
-                                var cond1 = y == tem.size()-1;
-                                var cond2 = x == text.size()-1;
-                                
-                                if(cond1 && cond2){
-                                    
-                                    txt += Texto.remove(g, '"');
-                                    
-                                } else {//if(cond1 && cond2)
-                                    
-                                    txt += g;
-                                    
-                                }//if(cond1 && cond2)
-                                
-                                space_into = true;
-                                
-                            }//if(this.line(g))
-                            
-                            y++;
-                            
-                        }while(y > 0 && y < tem.size());
-                        
-                    }//if(!tem.isEmpty())
-                    
-                }//if(!t).isBlank())
-                
-                if(!txt.isBlank()) arqv.add(txt);
-                
-                x++;
-                
-            }while(x > 0 && x < text.size());
             
             final var ext = ".txt";
             
@@ -808,21 +851,21 @@ public class commit implements Painel_2{
             
             arqs += ext;
             
-            Exec save = new Arq(arqs).Save(arqv);
+            Exec save = new Arq(arqs).Insert(text);
             
             if(save.Val()){
                 
                 System.out.println(Arq.Files(arqs));
                 
-                if(!arqv.isEmpty()){
+                if(!text.isEmpty()){
                     
                     var i = 0;
                     
                     do{
                         
-                        System.out.print(Reg.Numb(i+1, arqv.size(), "-"));
+                        System.out.print(Reg.Numb(i+1, text.size(), "-"));
                         
-                        var tct = Texto.text(arqv.get(i));
+                        var tct = Texto.text(text.get(i));
                         
                         if(tct.isBlank()){
                             
@@ -837,7 +880,7 @@ public class commit implements Painel_2{
                         
                         i++;
                         
-                    }while(i > 0 && i < arqv.size());
+                    }while(i > 0 && i < text.size());
                     
                 }
                 
@@ -884,7 +927,7 @@ public class commit implements Painel_2{
         d.add(new Domain(1,"Criar git COMMIT"));
         d.add(new Domain(2,"Criar comentário!"));
         d.add(new Domain(3,"Criar arquivo de texto"));
-        d.add(new Domain(3,"Sair"));
+        d.add(new Domain(4,"Sair"));
         
         return d;
         
