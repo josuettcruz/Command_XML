@@ -696,7 +696,7 @@ public class commit implements Painel_2{
                 
                 if(Texto.text(txt).length() > 1){
                     
-                    var tem = Texto.phrase(txt);
+                    var tem = Texto.phrase(txt, true);
                     
                     if(tem.size() == 1) text.add(tem.get(0));
                     
