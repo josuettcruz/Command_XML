@@ -2243,13 +2243,7 @@ public class Action {
         
         if(direct){
             
-            var input = new Data().DataAbreviada(true);
-            input += " ";
-            input += new Hora(true).TimerGood(true);
-            input += " - ";
-            input += Texto.Local(doc.getTitle());
-            
-            controller.p1s(new ReadWrite(doc, MyFont(), input));
+            controller.p1s(new ReadWrite(doc, MyFont()));
             
         } else {//if(direct)
             
@@ -2363,14 +2357,3 @@ public class Action {
     }//folder_xml()
     
 }//Action
-
-/* 20:28 05/12/2026                                   **
-** Linhas comentadas esperando código:                **
-** -------------------------------------------------- **
-** De: 176 até 232                                    **
-** Função:                                            **
-** public static void Init()                          **
-** -------------------------------------------------- **
-** De: 2205 até 2222                                  **
-** Função:                                            **
-** public static void folder xml submit(String input) */
