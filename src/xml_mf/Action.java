@@ -2202,7 +2202,24 @@ public class Action {
     
     public static void folder_xml_submit(String input){
         
-        // code
+        /* Nesta linha de código:                **
+        ** A função deverá ser acionada          **
+        ** quando houver um texto escrito no     **
+        ** formulário: "Folder XML"              **
+        ** ------------------------------------- **
+        ** A sua função deverá ser:              **
+        ** Criar um arquivo na pasta             **
+        ** Documentos ou na pasta principal      **
+        ** Se não houver                         **
+        ** 'BARRA' OU 'contra-barra'             **
+        ** no texto.                             **
+        ** ------------------------------------- **
+        ** Caso haja:                            **
+        ** Deverá verificar se o texto           **
+        ** digitado no formulário:               **
+        ** CORRESPONDE À UM ENDEREÇO DE ARQUIVO  **
+        ** e se esse endereço não entra na pasta **
+        ** desse projeto Java                    */
         
     }//folder_xml_submit(String input)
     
@@ -2226,10 +2243,6 @@ public class Action {
         
         if(direct){
             
-            controller.p2(new DeleteSaveTemp(doc, MyFont()));
-            
-        } else {//if(direct)
-            
             var input = new Data().DataAbreviada(true);
             input += " ";
             input += new Hora(true).TimerGood(true);
@@ -2237,6 +2250,10 @@ public class Action {
             input += Texto.Local(doc.getTitle());
             
             controller.p1s(new ReadWrite(doc, MyFont(), input));
+            
+        } else {//if(direct)
+            
+            controller.p2(new DeleteSaveTemp(doc, MyFont()));
             
         }//if(direct)
         
@@ -2346,3 +2363,14 @@ public class Action {
     }//folder_xml()
     
 }//Action
+
+/* 20:28 05/12/2026                                   **
+** Linhas comentadas esperando código:                **
+** -------------------------------------------------- **
+** De: 176 até 232                                    **
+** Função:                                            **
+** public static void Init()                          **
+** -------------------------------------------------- **
+** De: 2205 até 2222                                  **
+** Função:                                            **
+** public static void folder xml submit(String input) */
