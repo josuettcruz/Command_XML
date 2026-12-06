@@ -154,75 +154,6 @@ public class Texto {
     public static String text(String text)
     {return text(text, exclude);}
     
-    public static boolean NotBlank(String text, char remove){
-        
-        if(text.isBlank()){
-            
-            return false;
-            
-        } else {//if(text.isBlank())
-            
-            var i = 0;
-            var value = true;
-            
-            do{
-                
-                value = text.charAt(i) != remove && text.charAt(i) != ' ';
-                
-                i++;
-                
-            }while(value && i > 0 && i < text.length());
-            
-            return value;
-            
-        }//if(text.isBlank())
-        
-    }//NotBlank(String text)
-    
-    public static boolean NotBlank(String text, char[] remove){
-        
-        if(text.isBlank()){
-            
-            return false;
-            
-        } else {//if(text.isBlank())
-            
-            var x = 0;
-            var value = true;
-            
-            do{
-                
-                if(text.charAt(x) != ' ' && remove.length > 1){
-                    
-                    var y = 0;
-                    
-                    do{
-                        
-                        value = text.charAt(x) != remove[y];
-                        
-                        y++;
-                        
-                    }while(value && y > 0 && y < remove.length);
-                    
-                } else {//if(text.charAt(x) != ' ' && remove.length > 1)
-                    
-                    value = text.charAt(x) != ' ';
-                    
-                }//if(text.charAt(x) != ' ' && remove.length > 1)
-                
-                x++;
-                
-            }while(value && x > 0 && x < text.length());
-            
-            return value;
-            
-        }//if(text.isBlank())
-        
-    }//NotBlank(String text, char[] remove)
-    
-    public static boolean NoBlank(String text)
-    {return NotBlank(text, exclude);}
-    
     public static List<String> phrase(String text, boolean remove_char){
         
         List<String> tem = new ArrayList();
@@ -1613,5 +1544,74 @@ public class Texto {
         }//if(array.isEmpty())
         
     }//Converter(List<String> from)
+    
+    public static boolean OnlyChar(String text, char only){
+        
+        if(text.isBlank()){
+            
+            return false;
+            
+        } else {//if(text.isBlank())
+            
+            var i = 0;
+            var value = true;
+            
+            do{
+                
+                if(text.charAt(i) != ' ') value = text.charAt(i) == only;
+                
+                i++;
+                
+            }while(i > 0 && i < text.length() && value);
+            
+            return value;
+            
+        }//if(text.isBlank())
+        
+    }//OnlyChar(String text, char only)
+    
+    public static boolean OnlyChar(String text, char[] only){
+        
+        if(text.length() > 1 && only.length > 1){
+            
+            var value = true;
+            var x = 0;
+            
+            do{
+                
+                if(text.charAt(x) != ' '){
+                    
+                    var character_not_found = true;
+                    var y = 0;
+                    
+                    do{
+                        
+                        if(text.charAt(x) == only[y]){
+                            
+                            character_not_found = false;
+                            
+                        }//if(text.charAt(x) == only[y])
+                        
+                        y++;
+                        
+                    }while(y > 0 && y < only.length && character_not_found);
+                    
+                    if(character_not_found) value = false;
+                    
+                }//if(text.charAt(x) != ' ')
+                
+                x++;
+                
+            }while(x > 0 && x < text.length() && value);
+            
+            return value;
+            
+        } else {//if(text.length() > 1 && only.length > 1)
+            
+            return false;
+            
+        }//if(text.length() > 1 && only.length > 1)
+        
+    }//OnlyChar(String text, char[] only)
     
 }//Texto

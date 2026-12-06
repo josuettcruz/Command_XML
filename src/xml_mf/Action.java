@@ -74,7 +74,7 @@ public class Action {
     
     public static void Init(){
         
-        if(xml().Windows() && !Doc().isEmpty() && Arq.Dir(xml_config(), false)){
+        if(Arq.Dir(xml_config(), false)){
             
             List<String> msg = new ArrayList();
             
@@ -102,14 +102,18 @@ public class Action {
                 
             }//for(String t : Arq.Folder(xml_config()))
             
-            if(Arq.Dir("C:\\Users\\" + xml().UserWindows() + "\\Videos"))
-            {msg.add("A pasta de vídeos existe!");}
-            
-            if(Arq.Dir("C:\\Users\\" + xml().UserWindows() + "\\Music"))
-            {msg.add("A pasta de músicas existe!");}
-            
-            if(Arq.Dir("C:\\Users\\" + xml().UserWindows() + "\\Imagens"))
-            {msg.add("A pasta de imagens existe!");}
+            if(xml().Windows()){
+                
+                if(Arq.Dir("C:\\Users\\" + xml().UserWindows() + "\\Videos"))
+                {msg.add("A pasta de vídeos existe!");}
+                
+                if(Arq.Dir("C:\\Users\\" + xml().UserWindows() + "\\Music"))
+                {msg.add("A pasta de músicas existe!");}
+                
+                if(Arq.Dir("C:\\Users\\" + xml().UserWindows() + "\\Imagens"))
+                {msg.add("A pasta de imagens existe!");}
+                
+            }//if(xml().Windows())
             
             if(controller.Msg(Hora.Good(), msg, true)){
                 
@@ -166,12 +170,12 @@ public class Action {
                 
             }//if(controller.Msg(msg.get(0), msg, true))
             
-        } else {//if(xml().Windows() && !Doc().isEmpty() && Arq.Dir(xml_confi...
+        } else {//if(Arq.Dir(xml_config(), false))
             
             controller.PrintKey();
             controller.p1s(new config());
             
-        }//if(xml().Windows() && !Doc().isEmpty() && Arq.Dir(xml_config(), false))
+        }//if(Arq.Dir(xml_config(), false))
         
         /* Aviso!                                               **
         ** linhas de código à baixo                             **
@@ -899,10 +903,19 @@ public class Action {
             
         } else if(d.index() == 1){//if(value.isEmpty())
             
+            List<String> aplication = new ArrayList();
+            
+            /* As ações presentes nessas linha de código,                 **
+            ** precisarão ser refeitas.                                   **
+            ** ---------------------------------------------------------- **
+            ** https://www.w3schools.com/charsets/ref_html_entities_l.asp **
+            ** https://www.w3schools.com/charsets/tryit.asp?deci=8220     **
+            ** ---------------------------------------------------------- **
+            ** https://www.w3schools.com/charsets/ref_html_entities_r.asp **
+            ** https://www.w3schools.com/charsets/tryit.asp?deci=8221     **
+            
             final String open = "{{ldquo}}";
             final String close = "{{rdquo}}";
-            
-            List<String> aplication = new ArrayList();
             
             var line_blank = false;
             
@@ -963,8 +976,6 @@ public class Action {
                                     
                                     if(!amp){
                                         
-                                        // https://www.w3schools.com/charsets/ref_html_entities_l.asp
-                                        // https://www.w3schools.com/charsets/tryit.asp?deci=8220
                                         doc += open;
                                         amp = true;
                                     
@@ -985,8 +996,6 @@ public class Action {
                                     
                                     if(amp){
                                         
-                                        // https://www.w3schools.com/charsets/ref_html_entities_r.asp
-                                        // https://www.w3schools.com/charsets/tryit.asp?deci=8221
                                         doc += close;
                                         amp = false;
                                     
@@ -1017,6 +1026,15 @@ public class Action {
                 }//if(line.isBlank() || new Link(line).Val())
                 
             }//for(String val : value)
+            
+            ** https://www.w3schools.com/charsets/ref_html_entities_l.asp **
+            ** https://www.w3schools.com/charsets/tryit.asp?deci=8220     **
+            ** ---------------------------------------------------------- **
+            ** https://www.w3schools.com/charsets/ref_html_entities_r.asp **
+            ** https://www.w3schools.com/charsets/tryit.asp?deci=8221     **
+            ** ---------------------------------------------------------- **
+            ** As ações presentes nessas linha de código,                 **
+            ** precisarão ser refeitas.                                   */
             
             return aplication;
             
