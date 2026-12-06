@@ -1549,7 +1549,7 @@ public class Texto {
         
         if(text.isBlank()){
             
-            return false;
+            return true;
             
         } else {//if(text.isBlank())
             
@@ -1608,7 +1608,7 @@ public class Texto {
             
         } else {//if(text.length() > 1 && only.length > 1)
             
-            return false;
+            return true;
             
         }//if(text.length() > 1 && only.length > 1)
         

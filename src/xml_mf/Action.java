@@ -905,12 +905,14 @@ public class Action {
             
             List<String> aplication = new ArrayList();
             
-            /* As ações presentes nessas linha de código,                 **
+            /* As ações presentes nessas linha de código à baixo:         **
             ** precisarão ser refeitas.                                   **
             ** ---------------------------------------------------------- **
+            ** final String open = "{{ldquo}}";                           **
             ** https://www.w3schools.com/charsets/ref_html_entities_l.asp **
             ** https://www.w3schools.com/charsets/tryit.asp?deci=8220     **
             ** ---------------------------------------------------------- **
+            ** final String close = "{{rdquo}}";                          **
             ** https://www.w3schools.com/charsets/ref_html_entities_r.asp **
             ** https://www.w3schools.com/charsets/tryit.asp?deci=8221     **
             
@@ -1027,14 +1029,16 @@ public class Action {
                 
             }//for(String val : value)
             
+            ** As ações presentes nessas linha de código à cima:          **
+            ** precisarão ser refeitas.                                   **
+            ** ---------------------------------------------------------- **
+            ** final String open = "{{ldquo}}";                           **
             ** https://www.w3schools.com/charsets/ref_html_entities_l.asp **
             ** https://www.w3schools.com/charsets/tryit.asp?deci=8220     **
             ** ---------------------------------------------------------- **
+            ** final String close = "{{rdquo}}";                          **
             ** https://www.w3schools.com/charsets/ref_html_entities_r.asp **
-            ** https://www.w3schools.com/charsets/tryit.asp?deci=8221     **
-            ** ---------------------------------------------------------- **
-            ** As ações presentes nessas linha de código,                 **
-            ** precisarão ser refeitas.                                   */
+            ** https://www.w3schools.com/charsets/tryit.asp?deci=8221     */
             
             return aplication;
             

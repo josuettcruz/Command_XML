@@ -380,7 +380,7 @@ public class commit implements Painel_2{
             
             var txt = "";
             
-            var space = 0;
+            var space = false;
             
             var com = false;
             var con = true;
@@ -389,7 +389,7 @@ public class commit implements Painel_2{
                 
                 switch(line.charAt(i)){
                     
-                    case ' ', '_' -> space++;
+                    case ' ' -> space = true;
                     
                     case '/', '\\' -> {
                         
@@ -415,21 +415,15 @@ public class commit implements Painel_2{
                     
                     default ->{
                         
-                        if(space > 0){
+                        if(space){
                             
-                            txt += " ".repeat(space);
+                            txt += " ";
+                            space = false;
                             
-                            space = 0;
-                            
-                            com = false;
-                            
-                        } else {//if(space > 0)
-                            
-                            com = true;
-                            
-                        }//if(space > 0)
+                        }//if(space)
                         
                         txt += line.charAt(i);
+                        com = true;
                         con = true;
                         
                     }//default
@@ -495,7 +489,7 @@ public class commit implements Painel_2{
         
         if(text.size() == 1){
             
-            val += "//";
+            val += "// ";
             val += Texto.text(text.get(0));
             
         }//if(text.size() == 1)
@@ -523,15 +517,15 @@ public class commit implements Painel_2{
                 String txt1;
                 String txt2;
                 
-                if(text.get(i).isBlank()){
+                if(Texto.OnlyChar(text.get(i), new char[]{'_','-'})){
                     
                     txt1 = "-".repeat(max);
                     
-                } else {//if(text.get(i).isBlank())
+                } else {//if(Texto.OnlyChar(text.get(i), new char[]{'_','-'}))
                     
                     txt1 = text.get(i);
                     
-                }//if(text.get(i).isBlank())
+                }//if(Texto.OnlyChar(text.get(i), new char[]{'_','-'}))
                 
                 if(i == text.size()-1){
                     
@@ -609,64 +603,47 @@ public class commit implements Painel_2{
         
     }//line(String phrase)
     
-    public boolean CharNull(String value){
+    private String OptionEndAdd(String phrase){
         
-        if(value.length() > 1){
+        if(new Link(phrase).Val()){
             
-            var cond = true;
+            return phrase;
             
-            var x = 0;
+        } else {//if(new Link(phrase).Val())
             
-            do{
-                
-                final char[] option = {'_','-','\\','/','*'};
-                
-                var y = 0;
-                var loop = true;
-                
-                do{
-                    
-                    loop = option[y] != value.charAt(x);
-                    
-                    y++;
-                    
-                }while(loop && y > 0 && y < option.length);
-                
-                if(loop) cond = false;
-                
-                x++;
-                
-            }while(cond && x > 0 && x < value.length());
+            return Texto.text(phrase, new char[]{'|','_','´','`','^','~'});
             
-            return cond;
-            
-        } else {//if(value.length() > 1)
-            
-            return false;
-            
-        }//if(value.length() > 1)
+        }//if(new Link(phrase).Val())
         
-    }//CharNull(String value)
+    }//InsertText(String phrase)
     
-    private void option3(){
+    private void optionEnd(){
         
         List<String> text = new ArrayList();
         
         if(this.tema.size() == 1)
         {if(Texto.text(this.tema.get(0)).length() > 1)
-        {text.add(Texto.text(this.tema.get(0), new char[]{'_','|'}));}}
+        {text.add(Texto.text(this.tema.get(0), true));}}
         
         if(this.tema.size() > 1){
             
             var add = "";
             
+            var line = false;
+            
             for(var insert = 0; insert < this.tema.size(); insert++){
                 
                 final var txt = this.tema.get(insert);
                 
-                if(Texto.text(txt).length() > 1){
+                if(Texto.text(txt).isBlank()){
                     
-                    var tem = Texto.phrase(txt, new char[]{'_','|','@','#'});
+                    line = true;
+                    
+                } else {//if(Texto.text(txt).isBlank())
+                    
+                    if(line){text.add(""); line = false;}
+                    
+                    var tem = Texto.phrase(txt, true);
                     
                     if(tem.size() == 1) text.add(tem.get(0));
                     
@@ -674,49 +651,50 @@ public class commit implements Painel_2{
                         
                         for(String t : tem){
                             
-                            if(this.line(t)){
+                            var option1 = this.line(t);
+                            
+                            var option2 = Texto.OnlyChar(
+                                t, new char[]{'/','\\','_','-','*'}
+                            );
+                            
+                            if(option1 || option2){
                                 
                                 if(!add.isBlank()){
                                     
-                                    text.add(add);
+                                    if(!this.OptionEndAdd(add).isBlank())
+                                    {text.add(this.OptionEndAdd(add));}
+                                    
                                     add = "";
                                     
                                 }//if(!add.isBlank())
                                 
-                            } else if(this.CharNull(t)){//if(this.line(t))
-                                
-                                if(!add.isBlank()){
-                                    
-                                    text.add(add);
-                                    add = "";
-                                    
-                                }//if(!add.isBlank())
-                                
-                            } else {//if(this.line(t))
+                            } else {//if(option1 || option2)
                                 
                                 if(!add.isBlank()) add += " ";
                                 
                                 add += t;
                                 
-                            }//if(this.line(t))
+                            }//if(option1 || option2)
                             
                         }//for(String t : tem)
                         
                     }//if(tem.size() > 1)
                 
-                }//if(Texto.text(txt).length() > 1)
+                }//if(Texto.text(txt).isBlank())
                 
                 if(!add.isBlank()){
                     
                     if(insert == this.tema.size()-1){
                         
-                        text.add(Texto.remove(add, '"'));
+                        text.add(Texto.remove(this.OptionEndAdd(add), '"'));
                         
                     } else {//if(insert == this.tema.size()-1)
                         
                         text.add(add);
                         
                     }//if(insert == this.tema.size()-1)
+                    
+                    add = "";
                     
                 }//if(!add.isBlank())
             
@@ -804,7 +782,7 @@ public class commit implements Painel_2{
             
             arqs += ext;
             
-            Exec save = new Arq(arqs).Insert(text);
+            Exec save = new Arq(arqs).Save(text);
             
             if(save.Val()){
                 
@@ -856,13 +834,13 @@ public class commit implements Painel_2{
         
         switch(option.index()){
             
+            case 0 -> this.Exit(false);
+            
             case 1 -> this.option1();
             
             case 2 -> this.option2();
             
-            case 3 -> this.option3();
-            
-            case 4 -> this.Exit(false);
+            case 100 -> this.optionEnd();
             
         }//switch(option.index())
         
@@ -877,10 +855,10 @@ public class commit implements Painel_2{
         
         List<Domain> d = new ArrayList();
         
+        d.add(new Domain(0,"Sair"));
         d.add(new Domain(1,"Criar git COMMIT"));
         d.add(new Domain(2,"Criar comentário!"));
-        d.add(new Domain(3,"Criar arquivo de texto"));
-        d.add(new Domain(4,"Sair"));
+        d.add(new Domain(100,"Criar arquivo de texto"));
         
         return d;
         
