@@ -14,6 +14,8 @@ import java.util.LinkedList;
  */
 public class Texto {
     
+    private static char[] exclude = {'_', '|'};
+    
     public static String text(String text, boolean remove_char){
         
         var txt = "";
@@ -149,13 +151,77 @@ public class Texto {
         
     }//text(String text, char[] exclude)
     
-    public static String text(String text){
+    public static String text(String text)
+    {return text(text, exclude);}
+    
+    public static boolean NotBlank(String text, char remove){
         
-        final char[] exclude = {'_','|'};
+        if(text.isBlank()){
+            
+            return false;
+            
+        } else {//if(text.isBlank())
+            
+            var i = 0;
+            var value = true;
+            
+            do{
+                
+                value = text.charAt(i) != remove && text.charAt(i) != ' ';
+                
+                i++;
+                
+            }while(value && i > 0 && i < text.length());
+            
+            return value;
+            
+        }//if(text.isBlank())
         
-        return text(text, exclude);
+    }//NotBlank(String text)
+    
+    public static boolean NotBlank(String text, char[] remove){
         
-    }//text(String text)
+        if(text.isBlank()){
+            
+            return false;
+            
+        } else {//if(text.isBlank())
+            
+            var x = 0;
+            var value = true;
+            
+            do{
+                
+                if(text.charAt(x) != ' ' && remove.length > 1){
+                    
+                    var y = 0;
+                    
+                    do{
+                        
+                        value = text.charAt(x) != remove[y];
+                        
+                        y++;
+                        
+                    }while(value && y > 0 && y < remove.length);
+                    
+                } else {//if(text.charAt(x) != ' ' && remove.length > 1)
+                    
+                    value = text.charAt(x) != ' ';
+                    
+                }//if(text.charAt(x) != ' ' && remove.length > 1)
+                
+                x++;
+                
+            }while(value && x > 0 && x < text.length());
+            
+            return value;
+            
+        }//if(text.isBlank())
+        
+    }//NotBlank(String text, char[] remove)
+    
+    public static boolean NoBlank(String text)
+    {return NotBlank(text, exclude);}
     
     public static List<String> phrase(String text, boolean remove_char){
         
@@ -286,13 +352,8 @@ public class Texto {
         
     }//phrase(String text, char[] exclude)
     
-    public static List<String> phrase(String text){
-        
-        final char[] exclude = {'_','|'};
-        
-        return phrase(text, exclude);
-        
-    }//List<String> phrase(String text)
+    public static List<String> phrase(String text)
+    {return phrase(text, exclude);}
     
     public static String capitalize(String phrase){
         
@@ -343,7 +404,7 @@ public class Texto {
                             txt += phrase.toUpperCase().charAt(p);
                             cap = false;
                             
-                        }
+                        }//default
                         
                     }//switch(phrase.charAt(p))
                     
