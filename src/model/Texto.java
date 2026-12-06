@@ -1413,7 +1413,7 @@ public class Texto {
         
     }//Split(String text, char split, boolean InsertEnd)
     
-    public static String Join(List<String> value, String join){
+    public static String Join(List<String> value, String join, boolean one){
         
         var string = "";
             
@@ -1421,7 +1421,9 @@ public class Texto {
         
         if(value.size() == 1){
             
-            var add = text(value.get(0), false);
+            var insert = value.get(0);
+            
+            var add = one ? text(insert, false) : insert;
             
             if(!add.isBlank()) demo.add(add);
             
@@ -1431,7 +1433,7 @@ public class Texto {
             
             for(String insert : value){
                 
-                var add = text(insert, false);
+                var add = one ? text(insert, false) : insert;
                 
                 if(!add.isBlank()) demo.add(add);
                 
@@ -1467,7 +1469,7 @@ public class Texto {
         
     }//Join(List<String> value, String join)
     
-    public static String Join(List<String> value, char join){
+    public static String Join(List<String> value, char join, boolean one){
         
         var string = "";
             
@@ -1475,7 +1477,19 @@ public class Texto {
         
         if(value.size() == 1){
             
-            var add = text(remove(value.get(0), join), false);
+            var insert = value.get(0);
+            
+            String add;
+            
+            if(one){
+                
+                add = text(remove(insert, join), false);
+                
+            } else {//if(one)
+                
+                add = remove(insert, join);
+                
+            }//if(one)
             
             if(!add.isBlank()) demo.add(add);
             
@@ -1485,7 +1499,17 @@ public class Texto {
             
             for(String insert : value){
                 
-                var add = text(remove(insert, join), false);
+                String add;
+                
+                if(one){
+                    
+                    add = text(remove(insert, join), false);
+                    
+                } else {//if(one)
+                    
+                    add = remove(insert, join);
+                    
+                }//if(one)
                 
                 if(!add.isBlank()) demo.add(add);
                 

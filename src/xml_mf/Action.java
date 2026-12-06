@@ -905,16 +905,24 @@ public class Action {
             
             List<String> aplication = new ArrayList();
             
-            /* As ações presentes nessas linha de código à baixo:         **
-            ** precisarão ser refeitas.                                   **
+            /* 14:18 06/12/2026                                           **
+            **                                                            **
             ** ---------------------------------------------------------- **
-            ** final String open = "{{ldquo}}";                           **
+            **                                                            **
+            ** "{{ldquo}}"                                                **
             ** https://www.w3schools.com/charsets/ref_html_entities_l.asp **
             ** https://www.w3schools.com/charsets/tryit.asp?deci=8220     **
+            **                                                            **
             ** ---------------------------------------------------------- **
-            ** final String close = "{{rdquo}}";                          **
+            **                                                            **
+            ** "{{rdquo}}"                                                **
             ** https://www.w3schools.com/charsets/ref_html_entities_r.asp **
             ** https://www.w3schools.com/charsets/tryit.asp?deci=8221     **
+            **                                                            **
+            ** ---------------------------------------------------------- **
+            **                                                            **
+            ** As ações presentes nessas linha de código à baixo:         **
+            ** precisarão ser refeitas.                                   **
             
             final String open = "{{ldquo}}";
             final String close = "{{rdquo}}";
@@ -1031,12 +1039,16 @@ public class Action {
             
             ** As ações presentes nessas linha de código à cima:          **
             ** precisarão ser refeitas.                                   **
+            **                                                            **
             ** ---------------------------------------------------------- **
-            ** final String open = "{{ldquo}}";                           **
+            **                                                            **
+            ** "{{ldquo}}"                                                **
             ** https://www.w3schools.com/charsets/ref_html_entities_l.asp **
             ** https://www.w3schools.com/charsets/tryit.asp?deci=8220     **
+            **                                                            **
             ** ---------------------------------------------------------- **
-            ** final String close = "{{rdquo}}";                          **
+            **                                                            **
+            ** "{{rdquo}}"                                                **
             ** https://www.w3schools.com/charsets/ref_html_entities_r.asp **
             ** https://www.w3schools.com/charsets/tryit.asp?deci=8221     */
             
