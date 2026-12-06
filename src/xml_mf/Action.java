@@ -40,7 +40,7 @@ public class Action {
         new Domain(7, "Deixar tudo maiúscolo!")
     };
     
-    public final static int max_session_option = 5;
+    public final static int max_session_option = 7;
     
     private static Font EditFont = new java.awt.Font("Verdana", 18, 0);
     
