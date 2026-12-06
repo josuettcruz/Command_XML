@@ -9,7 +9,6 @@ import model.*;
 import file.*;
 
 import form.pag2;
-import static form.pag2.*;
 
 import java.awt.Font;
 
