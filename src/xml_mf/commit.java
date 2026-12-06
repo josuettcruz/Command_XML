@@ -321,7 +321,7 @@ public class commit implements Painel_2{
         
         if(Reg.coppy(txt)){
             
-            var ted = Texto.phrase(txt, true);
+            var ted = Texto.phrase(txt, new char[]{'\\','\'', '_', '-', '>'});
             
             if(ted.size() == 1) System.out.println(ted.get(0));
             
@@ -350,6 +350,8 @@ public class commit implements Painel_2{
                     cont += t.length();
                     
                     if(cont > max){
+                        
+                        print += t;
                         
                         System.out.println(print);
                         print = "";
@@ -895,7 +897,7 @@ public class commit implements Painel_2{
                     System.out.println(Arq.Files("README.MD"));
                     arqs += mod;
                     
-                }
+                }//if(Arq.Dir(mod))
                 
             }//if(f.size() > 1)
             
@@ -965,7 +967,7 @@ public class commit implements Painel_2{
             
         }//if(text.isEmpty())
         
-    }//option3()
+    }//optionEnd()
     
     private void Export(Domain option){
         
