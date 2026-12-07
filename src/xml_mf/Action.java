@@ -892,7 +892,7 @@ public class Action {
     
     private static String session_ComboBox_op1_line(String line){
         
-        /* 15:30 07/12/2026                                           **
+        /* Consulta Web:                                              **
         **                                                            **
         ** ---------------------------------------------------------- **
         **                                                            **
@@ -906,27 +906,27 @@ public class Action {
         **                                                            **
         ** ---------------------------------------------------------- **
         **                                                            **
-        ** String Left:                                               **
+        ** Nomes de entidades HTML5 por L                             **
         ** https://www.w3schools.com/charsets/ref_html_entities_l.asp **
         **                                                            **
         ** ---------------------------------------------------------- **
         **                                                            **
-        ** String Right:                                              **
+        ** Nomes de entidades HTML5 por R                             **
         ** https://www.w3schools.com/charsets/ref_html_entities_r.asp **
         **                                                            **
         ** ---------------------------------------------------------- **
         **                                                            **
-        ** lduquo --> &#8220;                                         **
+        ** final String left = "{{#8220}}"; --> lduquo --> "&#8220;"  **
         ** https://www.w3schools.com/charsets/tryit.asp?deci=8220     **
         **                                                            **
         ** ---------------------------------------------------------- **
         **                                                            **
-        ** rdquo --> &#8221;                                          **
+        ** final String right = "{{#8221}}"; --> rdquo --> "&#8221;"  **
         ** https://www.w3schools.com/charsets/tryit.asp?deci=8221     **
         **                                                            **
         ** ---------------------------------------------------------- **
         **                                                            **
-        ** 15:30 07/12/2026                                           */
+        ** session_ComboBox_op1_line(String line)                     */
         
         List<String> val = new ArrayList();
         
