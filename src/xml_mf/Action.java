@@ -892,9 +892,192 @@ public class Action {
     
     private static String session_ComboBox_op1_line(String line){
         
-        var val = "";
+        /* 15:30 07/12/2026                                           **
+        **                                                            **
+        ** ---------------------------------------------------------- **
+        **                                                            **
+        ** W3Schools Online Web Tutorials                             **
+        ** https://www.w3schools.com/                                 **
+        **                                                            **
+        ** ---------------------------------------------------------- **
+        **                                                            **
+        ** HTML UTF-8 Characters                                      **
+        ** https://www.w3schools.com/charsets/default.asp             **
+        **                                                            **
+        ** ---------------------------------------------------------- **
+        **                                                            **
+        ** String Left:                                               **
+        ** https://www.w3schools.com/charsets/ref_html_entities_l.asp **
+        **                                                            **
+        ** ---------------------------------------------------------- **
+        **                                                            **
+        ** String Right:                                              **
+        ** https://www.w3schools.com/charsets/ref_html_entities_r.asp **
+        **                                                            **
+        ** ---------------------------------------------------------- **
+        **                                                            **
+        ** lduquo --> &#8220;                                         **
+        ** https://www.w3schools.com/charsets/tryit.asp?deci=8220     **
+        **                                                            **
+        ** ---------------------------------------------------------- **
+        **                                                            **
+        ** rdquo --> &#8221;                                          **
+        ** https://www.w3schools.com/charsets/tryit.asp?deci=8221     **
+        **                                                            **
+        ** ---------------------------------------------------------- **
+        **                                                            **
+        ** 15:30 07/12/2026                                           */
         
-        return val;
+        List<String> val = new ArrayList();
+        
+        final String left = "{{#8220}}";
+        final String right = "{{#8221}}";
+        
+        var tema = Texto.phrase(line, true);
+        
+        if(tema.size() == 1){
+            
+            var text = tema.get(0);
+            
+            if(text.length() == 1){
+                
+                if(!Texto.OnlyChar(text, new char[]{'"','\'', '_','-'}))
+                {val.add(text);}
+                
+            }//if(text.length() == 1)
+            
+            if(text.length() > 1){
+                
+                var cont = Texto.ContChar(text, '"') > 0;
+                
+                var txt = cont ? left : "";
+                
+                for(var i = 0; i < text.length(); i++){
+                    
+                    switch(text.charAt(i)){
+                        
+                        case '\'' ->{
+                            
+                            if(!cont){
+                                
+                                if(i == 0) txt += left;
+                                
+                                if(i == text.length()-1) txt += right;
+                                
+                            }//if(!cont)
+                            
+                        }//case '\''
+                        
+                        default ->{
+                            
+                            if(text.charAt(i) != '"') txt += text.charAt(i);
+                            
+                        }//default
+                        
+                    }//switch(text.charAt(i))
+                    
+                }//for(var i = 0; i < text.length(); i++)
+                
+                if(cont) txt += right;
+                
+                val.add(txt);
+                
+            }//if(text.length() > 1)
+            
+        }//if(tema.size() == 1)
+        
+        if(tema.size() > 1){
+            
+            var quot = false;
+            
+            for(var x = 0; x < tema.size(); x++){
+                
+                final var txt = tema.get(x);
+                
+                if(Texto.OnlyChar(txt, new char[]{'"','\''})){
+                    
+                    quot = !quot;
+                    
+                } else if(txt.length() == 1){//if(Texto.OnlyChar(txt, new cha...
+                    
+                    val.add(txt);
+                    
+                } else {//if(Texto.OnlyChar(txt, new char[]{'"','\''}))
+                    
+                    var cont = Texto.ContChar(txt, '"');
+                    
+                    if(txt.charAt(0) == '\'') cont++;
+                    
+                    if(txt.charAt(txt.length()-1) == '\'') cont++;
+                    
+                    var text = "";
+                    
+                    if(cont > 0 && quot) text += left;
+                    
+                    for(var y = 0; y < txt.length(); y++){
+                        
+                        switch(txt.charAt(y)){
+                            
+                            case '\'' ->{
+                                
+                                if(y > 0 && y < txt.length()-1)
+                                {text += "\'";}
+                                
+                            }//case '\''
+                            
+                            default ->{
+                                
+                                if(txt.charAt(y) != '"')
+                                {text += txt.charAt(y);}
+                                
+                            }//default
+                            
+                        }//switch(txt.charAt(y))
+                        
+                    }//for(var y = 0; y < txt.length(); y++)
+                    
+                    switch(cont){
+                        
+                        case 0 ->{
+                            
+                            if(x == tema.size()-1 && quot)
+                            {text += right;}
+                            
+                        }//case 0
+                        
+                        case 1 -> {
+                            
+                            if(quot){
+                                
+                                text += right;
+                                quot = false;
+                                
+                            } else {//if(quot)
+                                
+                                quot = true;
+                                
+                            }//if(quot)
+                            
+                        }//case 1
+                        
+                        default ->{
+                            
+                            text += right;
+                            quot = false;
+                            
+                        }//default
+                        
+                    }//switch(cont)
+                    
+                    val.add(text);
+                    
+                }//if(Texto.OnlyChar(txt, new char[]{'"','\''}))
+                
+            }//for(String txt : tema)
+            
+        }//if(tema.size() > 1)
+        
+        return Texto.Join(val, ' ', true);
         
     }//session_ComboBox_op1_line(String line)
     
@@ -911,38 +1094,7 @@ public class Action {
             
         } else if(d.index() == 1){//if(value.isEmpty())
             
-            /* W3Schools Online Web Tutorials                             **
-            ** https://www.w3schools.com/                                 **
-            **                                                            **
-            ** ---------------------------------------------------------- **
-            **                                                            **
-            ** HTML UTF-8 Characters                                      **
-            ** https://www.w3schools.com/charsets/default.asp             **
-            **                                                            **
-            ** ---------------------------------------------------------- **
-            **                                                            **
-            ** String Left:                                               **
-            ** https://www.w3schools.com/charsets/ref_html_entities_l.asp **
-            **                                                            **
-            ** ---------------------------------------------------------- **
-            **                                                            **
-            ** String Right:                                              **
-            ** https://www.w3schools.com/charsets/ref_html_entities_r.asp **
-            **                                                            **
-            ** ---------------------------------------------------------- **
-            **                                                            **
-            ** lduquo --> &#8220;                                         **
-            ** https://www.w3schools.com/charsets/tryit.asp?deci=8220     **
-            **                                                            **
-            ** ---------------------------------------------------------- **
-            **                                                            **
-            ** rdquo --> &#8221;                                          **
-            ** https://www.w3schools.com/charsets/tryit.asp?deci=8221     */
-            
             List<String> val = new ArrayList();
-            
-            final String left = "{{#8220}}";
-            final String right = "{{#8221}}";
             
             if(value.size() == 1){
                 
