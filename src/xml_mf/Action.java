@@ -696,20 +696,24 @@ public class Action {
         
         var cond1 = text.length() > 1;
         var cond2 = Texto.text(input, exclude_document_function).length() > 2;
+        var cond = cond1 && cond2;
         
-        if(cond1 && cond2){
+        if(cond && Texto.phrase(text, true).size() == 1){
+            
+            return text.toUpperCase()
+                + new Data().Load()
+                + " - "
+                + new Hora(true).Timer();
+            
+        } else if(cond){//if(cond && Texto.phrase(text, true).size() == 1)
             
             return Texto.title(text);
             
-        } else {//if(cond1 && cond2)
+        } else {//if(cond && Texto.phrase(text, true).size() == 1)
             
-            var title = new Data().Load();
-            title += " - ";
-            title += new Hora(true).Timer();
+            return new Data().Load() + " - " + new Hora(true).Timer();
             
-            return title;
-            
-        }//if(cond1 && cond2)
+        }//if(cond && Texto.phrase(text, true).size() == 1)
         
     }//Document(String input)
     
@@ -1012,7 +1016,7 @@ public class Action {
                     
                     var text = "";
                     
-                    if(cont > 0 && quot) text += left;
+                    if(cont > 0 && !quot) text += left;
                     
                     for(var y = 0; y < txt.length(); y++){
                         
