@@ -265,21 +265,27 @@ public class commit implements Painel_2{
         txt += new Data().DataAbreviada(true);
         txt += " -- ";
         
-        Hora pg = new Hora(true);
-        
-        if(Hora.code(21, 0, 0, true)){
+        if(Hora.code(20, 58, 45, true)){//if Hora
             
-            txt += pg.TimerGood(true);
+            txt += new Hora(true).TimerGood(true);
             
-        } else if(Hora.code(18, 59, 30, true)){//if(Hora.code(21, 0, 0, true))
+        } else if(Hora.code(18, 59, 30, true)){//if Hora
             
-            txt += pg.TimerGood(false);
+            txt += new Hora(true).TimerGood(false);
             
-        } else {//if(Hora.code(21, 0, 0, true))
+        } else if(Hora.code(12, 00, 59, true)){//if Hora
             
-            txt += pg.Timer();
+            txt += new Hora(true).Timer();
             
-        }//if(Hora.code(21, 0, 0, true))
+        } else if(Hora.code(7, 30, 30, true)){//if Hora
+            
+            txt += new Hora(true).TimerGood(false);
+            
+        } else {//if Hora
+            
+            txt += new Hora(false).Timer();
+            
+        }//if Hora
         
         if(text.size() == 1){
             
