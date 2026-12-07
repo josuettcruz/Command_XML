@@ -890,6 +890,14 @@ public class Action {
         
     }//month_ComboBox(String text)
     
+    private static String session_ComboBox_op1_line(String line){
+        
+        var val = "";
+        
+        return val;
+        
+    }//session_ComboBox_op1_line(String line)
+    
     private static List<String> session_ComboBox(
         Domain d,
         List<String> value,
@@ -903,18 +911,60 @@ public class Action {
             
         } else if(d.index() == 1){//if(value.isEmpty())
             
-            List<String> aplication = new ArrayList();
+            /* W3Schools Online Web Tutorials                             **
+            ** https://www.w3schools.com/                                 **
+            **                                                            **
+            ** ---------------------------------------------------------- **
+            **                                                            **
+            ** HTML UTF-8 Characters                                      **
+            ** https://www.w3schools.com/charsets/default.asp             **
+            **                                                            **
+            ** ---------------------------------------------------------- **
+            **                                                            **
+            ** String Left:                                               **
+            ** https://www.w3schools.com/charsets/ref_html_entities_l.asp **
+            **                                                            **
+            ** ---------------------------------------------------------- **
+            **                                                            **
+            ** String Right:                                              **
+            ** https://www.w3schools.com/charsets/ref_html_entities_r.asp **
+            **                                                            **
+            ** ---------------------------------------------------------- **
+            **                                                            **
+            ** lduquo --> &#8220;                                         **
+            ** https://www.w3schools.com/charsets/tryit.asp?deci=8220     **
+            **                                                            **
+            ** ---------------------------------------------------------- **
+            **                                                            **
+            ** rdquo --> &#8221;                                          **
+            ** https://www.w3schools.com/charsets/tryit.asp?deci=8221     */
             
-            // https://www.w3schools.com/charsets/ref_html_entities_r.asp
-            // https://www.w3schools.com/charsets/tryit.asp?deci=8220
-            final var quot_left = "{{ldquo}}";
+            List<String> val = new ArrayList();
             
-            // https://www.w3schools.com/charsets/ref_html_entities_r.asp
-            // https://www.w3schools.com/charsets/tryit.asp?deci=8221
-            final var quot_rigth = "{{rdquo}}";
-            final var quot_rigth_end = "{{rdquor}}";
+            final String left = "{{#8220}}";
+            final String right = "{{#8221}}";
             
-            return aplication;
+            if(value.size() == 1){
+                
+                var txt = value.get(0);
+                
+                if(!Texto.OnlyChar(txt, '-'))
+                {val.add(session_ComboBox_op1_line(txt));}
+                
+            }//if(value.size() == 1)
+            
+            if(value.size() > 1){
+                
+                for(String txt : value){
+                    
+                    if(!Texto.OnlyChar(txt, '-'))
+                    {val.add(session_ComboBox_op1_line(txt));}
+                    
+                }//for(String txt : value)
+                
+            }//if(value.size() > 1)
+            
+            return val;
             
         } else {//if(value.isEmpty())
             
