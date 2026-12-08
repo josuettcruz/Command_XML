@@ -1584,8 +1584,6 @@ public class Action {
         
         if(valid){
             
-            var form = false;
-            
             var read = xml().learn();
             
             List<String> node = new ArrayList();
@@ -1621,36 +1619,13 @@ public class Action {
 
             if(ok.Val()){
                 
-                form = true;
+                ReadWrite(doc);
                 
             } else {//if(ok.Val())
                 
                 Err(ok.Type(), ok.Message());
                 
             }//if(ok.Val())
-            
-            if(form){
-                
-                ReadWrite(doc);
-                
-            } else {//if(form)
-                
-                String prt[] = new String[3];
-                
-                for(var i = 0; i < prt.length; i++) prt[i] = "";
-                
-                prt[0] += new Hora(true).TimerGood(false);
-                prt[0] += " - ";
-                prt[0] += Hora.Good();
-                
-                prt[1] += "Falha na função:";
-                
-                prt[2] += "private static void session_save(xml_document doc, x";
-                prt[2] += "ml_document_one one, String title)";
-                
-                for(String println : prt) System.err.println(println);
-                
-            }//if(form)
 
         }//if(valid)
         
