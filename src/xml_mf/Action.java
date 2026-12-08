@@ -914,7 +914,7 @@ public class Action {
         **                                                            **
         ** ---------------------------------------------------------- **
         **                                                            **
-        ** LDIQUO: "&#8220;"                                          **
+        ** LDUQUO: "&#8220;"                                          **
         ** https://www.w3schools.com/charsets/tryit.asp?deci=8220     **
         **                                                            **
         ** ---------------------------------------------------------- **
@@ -950,9 +950,11 @@ public class Action {
                 
                 var txt = cont ? left : "";
                 
-                for(var i = 0; i < text.length(); i++){
+                final var t = Texto.remove(text, '"');
+                
+                for(var i = 0; i < t.length(); i++){
                     
-                    switch(text.charAt(i)){
+                    switch(t.charAt(i)){
                         
                         case '\'' ->{
                             
@@ -960,7 +962,7 @@ public class Action {
                                 
                                 if(i == 0) txt += left;
                                 
-                                if(i == text.length()-1) txt += right;
+                                if(i == t.length()-1) txt += right;
                                 
                             }//if(!cont)
                             
@@ -968,11 +970,12 @@ public class Action {
                         
                         default ->{
                             
-                            if(text.charAt(i) != '"') txt += text.charAt(i);
+                            if(text.charAt(i) != '"' && !cont)
+                            {txt += t.charAt(i);}
                             
                         }//default
                         
-                    }//switch(text.charAt(i))
+                    }//switch(t.charAt(i))
                     
                 }//for(var i = 0; i < text.length(); i++)
                 
