@@ -454,122 +454,6 @@ public class commit implements Painel_2{
         
     }//option2_line(String line)
     
-    private void option2(){
-        
-        List<String> text = new ArrayList();
-        
-        if(this.tema.size() == 1){
-            
-            var txt = this.tema.get(0);
-            
-            if(Texto.text(txt).length() > 1) text.add(option2_line(txt));
-            
-        }//if(this.tema.size() == 1)
-        
-        if(tema.size() > 1){
-            
-            var line_blank = false;
-            
-            for(String txt : this.tema){
-                
-                if(Texto.text(txt).length() > 1){
-                    
-                    if(line_blank){
-                        
-                        text.add("");
-                        line_blank = false;
-                        
-                    }//if(line_blank)
-                    
-                    text.add(option2_line(txt));
-                    
-                } else {//if(Texto.text(txt).length() > 1)
-                    
-                    line_blank = true;
-                    
-                }//if(Texto.text(txt).length() > 1)
-                
-            }//for(String txt : this.tema)
-            
-        }//if(tema.size() > 1)
-        
-        List<String> dom = new ArrayList();
-        
-        if(text.size() == 1){
-            
-            dom.add("// " + Texto.text(text.get(0)));
-            
-        }//if(text.size() == 1)
-        
-        if(text.size() > 1){
-            
-            var max = 0;
-            
-            for(String t : text){{if(t.length() > max) max = t.length();}}
-            
-            for(var i = 0; i < text.size(); i++){
-                
-                final var initial = i == 0 ? "/* " : "** ";
-                final var ended = i == text.size()-1 ? "*/" : "**";
-                
-                var value = text.get(i);
-                
-                if(Texto.OnlyChar(text.get(i), new char[]{'_','-'})){
-                    
-                    dom.add(
-                        Reg.Tab(
-                            initial,
-                            ended,
-                            max + initial.length() + 1
-                        )
-                    );
-                    
-                    dom.add(
-                        Reg.Tab(
-                            initial + "-".repeat(max),
-                            ended,
-                            max + initial.length() + 1
-                        )
-                    );
-                    
-                    dom.add(
-                        Reg.Tab(
-                            initial,
-                            ended,
-                            max + initial.length() + 1
-                        )
-                    );
-                    
-                } else {//if(Texto.OnlyChar(text.get(i), new char[]{'_','-'}))
-                    
-                    dom.add(
-                        Reg.Tab(
-                            initial + value,
-                            ended,
-                            max + initial.length() + 1
-                        )
-                    );
-                    
-                }//if(Texto.OnlyChar(text.get(i), new char[]{'_','-'}))
-                
-            }//for(var i = 0; i < text.size(); i++)
-            
-        }//if(text.size() > 1)
-        
-        if(!dom.isEmpty()){
-            
-            if(Reg.coppy(Texto.Join(dom, "\n", false))){
-                
-                for(String print : dom) System.out.println(print);
-                
-            }//if(Reg.coppy(val))
-            
-        }//if(val.length() > 1)
-        
-        this.Exit(true);
-        
-    }//option2()
-    
     private String Option_3_7(int line){
         
         if(line == 0){
@@ -584,7 +468,7 @@ public class commit implements Painel_2{
     
     }//Option_3_7(int line)
     
-    private void option3_7(int tab){
+    private void option2_7(int tab){
         
         List<String> text = new ArrayList();
         
@@ -627,7 +511,15 @@ public class commit implements Painel_2{
         
         if(text.size() == 1){
             
-            dom.add(" ".repeat(tab) + "// " + Texto.text(text.get(0)));
+            if(tab > 0){
+                
+                dom.add(" ".repeat(tab) + "// " + Texto.text(text.get(0)));
+                
+            } else {//if(tab > 0)
+                
+                dom.add("// " + Texto.text(text.get(0)));
+                
+            }//if(tab > 0)
             
         }//if(text.size() == 1)
         
@@ -646,43 +538,118 @@ public class commit implements Painel_2{
                 
                 if(Texto.OnlyChar(text.get(i), new char[]{'_','-'})){
                     
-                    dom.add(
-                        " ".repeat(tab) +
-                        Reg.Tab(
-                            initial,
-                            ended,
-                            max + initial.length() + 1
-                        )
-                    );
+                    if(tab > 0){// - 1 de 3
+                        
+                        dom.add(
+                            " ".repeat(tab) +
+                            Reg.Tab(
+                                initial,
+                                ended,
+                                max + initial.length() + 1
+                            )
+                        );
+                        
+                        dom.add(
+                            " ".repeat(tab) +
+                            Reg.Tab(
+                                initial + "-".repeat(max),
+                                ended,
+                                max + initial.length() + 1
+                            )
+                        );
+                        
+                        dom.add(
+                            " ".repeat(tab) +
+                            Reg.Tab(
+                                initial,
+                                ended,
+                                max + initial.length() + 1
+                            )
+                        );
+                        
+                    } else {//if(tab > 0) - 1 de 3
+                        
+                        dom.add(
+                            Reg.Tab(
+                                initial,
+                                ended,
+                                max + initial.length() + 1
+                            )
+                        );
+                        
+                        dom.add(
+                            Reg.Tab(
+                                initial + "-".repeat(max),
+                                ended,
+                                max + initial.length() + 1
+                            )
+                        );
+                        
+                        dom.add(
+                            Reg.Tab(
+                                initial,
+                                ended,
+                                max + initial.length() + 1
+                            )
+                        );
+                        
+                    }//if(tab > 0) - 1 de 3
                     
-                    dom.add(
-                        " ".repeat(tab) +
-                        Reg.Tab(
-                            initial + "-".repeat(max),
-                            ended,
-                            max + initial.length() + 1
-                        )
-                    );
+                } else if(new Link(value).Val()){//if(Texto.OnlyChar(text.get(i), new char[]{'_','-'}))
                     
-                    dom.add(
-                        " ".repeat(tab) +
-                        Reg.Tab(
-                            initial,
-                            ended,
-                            max + initial.length() + 1
-                        )
-                    );
+                    if(tab > 0){// - 2 de 3
+                        
+                        dom.add(
+                            " ".repeat(tab) +
+                            Reg.Tab(
+                                initial + value,
+                                ended,
+                                max + initial.length() + 1
+                            )
+                        );
+                        
+                    } else {//if(tab > 0) - 2 de 3
+                        
+                        dom.add(
+                            Reg.Tab(
+                                initial + value,
+                                ended,
+                                max + initial.length() + 1
+                            )
+                        );
+                        
+                    }//if(tab > 0) - 2 de 3
                     
                 } else {//if(Texto.OnlyChar(text.get(i), new char[]{'_','-'}))
                     
-                    dom.add(
-                        " ".repeat(tab) +
-                        Reg.Tab(
-                            initial + value,
-                            ended,
-                            max + initial.length() + 1
-                        )
-                    );
+                    if(tab > 0){// - 3 de 3
+                        
+                        dom.add(
+                            " ".repeat(tab) +
+                            Reg.Tab(
+                                initial + Texto.text(
+                                    value,
+                                    new char[]{'|','\\','/','_','-'}
+                                ),
+                                ended,
+                                max + initial.length() + 1
+                            )
+                        );
+                        
+                    } else {//if(tab > 0) - 3 de 3
+                        
+                        dom.add(
+                            Reg.Tab(
+                                initial + Texto.text(
+                                    value,
+                                    new char[]{'|','\\','/','_','-'}
+                                ),
+                                ended,
+                                max + initial.length() + 1
+                            )
+                        );
+                        
+                    }//if(tab > 0) - 3 de 3
                     
                 }//if(Texto.OnlyChar(text.get(i), new char[]{'_','-'}))
                 
@@ -983,17 +950,17 @@ public class commit implements Painel_2{
             
             case 1 -> this.option1();
             
-            case 2 -> this.option2();
+            case 2 -> this.option2_7(0);
             
-            case 3 -> this.option3_7(4*1);
+            case 3 -> this.option2_7(4*1);
             
-            case 4 -> this.option3_7(4*2);
+            case 4 -> this.option2_7(4*2);
             
-            case 5 -> this.option3_7(4*3);
+            case 5 -> this.option2_7(4*3);
             
-            case 6 -> this.option3_7(4*4);
+            case 6 -> this.option2_7(4*4);
             
-            case 7 -> this.option3_7(4*5);
+            case 7 -> this.option2_7(4*5);
             
             case 8 -> this.optionEnd();
             

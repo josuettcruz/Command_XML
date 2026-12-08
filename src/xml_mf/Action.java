@@ -896,7 +896,11 @@ public class Action {
     
     private static String session_ComboBox_op1_line(String line){
         
-        /* Consulta Web:                                              **
+        /* Ter, 07:43 08 12 2026                                      **
+        **                                                            **
+        ** ---------------------------------------------------------- **
+        **                                                            **
+        ** Consulta Web:                                              **
         **                                                            **
         ** ---------------------------------------------------------- **
         **                                                            **
@@ -905,32 +909,38 @@ public class Action {
         **                                                            **
         ** ---------------------------------------------------------- **
         **                                                            **
-        ** HTML UTF-8 Characters                                      **
+        ** HTML UTF 8 Characters                                      **
         ** https://www.w3schools.com/charsets/default.asp             **
         **                                                            **
         ** ---------------------------------------------------------- **
         **                                                            **
-        ** Nomes de entidades HTML5 por L                             **
+        ** Nomes de entidades HTML5 por                               **
         ** https://www.w3schools.com/charsets/ref_html_entities_l.asp **
         **                                                            **
         ** ---------------------------------------------------------- **
         **                                                            **
-        ** Nomes de entidades HTML5 por R                             **
+        ** Nomes de entidades HTML5 por                               **
         ** https://www.w3schools.com/charsets/ref_html_entities_r.asp **
         **                                                            **
         ** ---------------------------------------------------------- **
         **                                                            **
-        ** final String left = "{{#8220}}"; --> lduquo --> "&#8220;"  **
+        ** final String left                                          **
+        ** "{{#8220}}";                                               **
+        ** lduquo                                                     **
+        ** "&#8220;"                                                  **
         ** https://www.w3schools.com/charsets/tryit.asp?deci=8220     **
         **                                                            **
         ** ---------------------------------------------------------- **
         **                                                            **
-        ** final String right = "{{#8221}}"; --> rdquo --> "&#8221;"  **
+        ** final String right                                         **
+        ** "{{#8221}}";                                               **
+        ** rdquo                                                      **
+        ** "&#8221;"                                                  **
         ** https://www.w3schools.com/charsets/tryit.asp?deci=8221     **
         **                                                            **
         ** ---------------------------------------------------------- **
         **                                                            **
-        ** session_ComboBox_op1_line(String line)                     */
+        ** session ComboBox op1 line(String line)                     */
         
         List<String> val = new ArrayList();
         
@@ -992,6 +1002,7 @@ public class Action {
         
         if(tema.size() > 1){
             
+            var cont = 0;
             var quot = false;
             
             for(var x = 0; x < tema.size(); x++){
@@ -1000,7 +1011,7 @@ public class Action {
                 
                 if(Texto.OnlyChar(txt, new char[]{'"','\''})){
                     
-                    quot = !quot;
+                    cont = 1;
                     
                 } else if(txt.length() == 1){//if(Texto.OnlyChar(txt, new cha...
                     
@@ -1008,7 +1019,7 @@ public class Action {
                     
                 } else {//if(Texto.OnlyChar(txt, new char[]{'"','\''}))
                     
-                    var cont = Texto.ContChar(txt, '"');
+                    cont += Texto.ContChar(txt, '"');
                     
                     if(txt.charAt(0) == '\'') cont++;
                     
@@ -1018,21 +1029,28 @@ public class Action {
                     
                     if(cont > 0 && !quot) text += left;
                     
+                    var duo = false;
+                    
                     for(var y = 0; y < txt.length(); y++){
                         
                         switch(txt.charAt(y)){
                             
-                            case '\'' ->{
-                                
-                                if(y > 0 && y < txt.length()-1)
-                                {text += "\'";}
-                                
-                            }//case '\''
+                            case '\'' -> duo = true;
                             
                             default ->{
                                 
-                                if(txt.charAt(y) != '"')
-                                {text += txt.charAt(y);}
+                                if(txt.charAt(y) != '"'){
+                                    
+                                    if(duo){
+                                        
+                                        text += "'";
+                                        duo = false;
+                                        
+                                    }//if(duo)
+                                    
+                                    text += txt.charAt(y);
+                                
+                                }//if(txt.charAt(y) != '"')
                                 
                             }//default
                             
@@ -1074,6 +1092,8 @@ public class Action {
                     }//switch(cont)
                     
                     val.add(text);
+                    
+                    cont = 0;
                     
                 }//if(Texto.OnlyChar(txt, new char[]{'"','\''}))
                 
