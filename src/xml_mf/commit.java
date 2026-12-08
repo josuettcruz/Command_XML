@@ -382,7 +382,21 @@ public class commit implements Painel_2{
         
     }//option1()
     
-    private String option2_line(String line){
+    private String Option_2_7(int line){
+        
+        if(line == 0){
+            
+            return "Criar comentário!";
+            
+        } else {//if(line == 0)
+            
+            return "Criar comentário na linha " + Reg.Numb(line);
+            
+        }//if(line == 0)
+    
+    }//Option_3_7(int line)
+    
+    private String option2_7_line(String line){
         
         if(line.length() > 1){
             
@@ -454,20 +468,6 @@ public class commit implements Painel_2{
         
     }//option2_line(String line)
     
-    private String Option_3_7(int line){
-        
-        if(line == 0){
-            
-            return "Criar comentário!";
-            
-        } else {//if(line == 0)
-            
-            return "Criar comentário na linha " + Reg.Numb(line);
-            
-        }//if(line == 0)
-    
-    }//Option_3_7(int line)
-    
     private void option2_7(int tab){
         
         List<String> text = new ArrayList();
@@ -476,7 +476,7 @@ public class commit implements Painel_2{
             
             var txt = this.tema.get(0);
             
-            if(Texto.text(txt).length() > 1) text.add(option2_line(txt));
+            if(Texto.text(txt).length() > 1) text.add(option2_7_line(txt));
             
         }//if(this.tema.size() == 1)
         
@@ -495,7 +495,7 @@ public class commit implements Painel_2{
                         
                     }//if(line_blank)
                     
-                    text.add(option2_line(txt));
+                    text.add(option2_7_line(txt));
                     
                 } else {//if(Texto.text(txt).length() > 1)
                     
@@ -538,7 +538,7 @@ public class commit implements Painel_2{
                 
                 if(Texto.OnlyChar(text.get(i), new char[]{'_','-'})){
                     
-                    if(tab > 0){// - 1 de 3
+                    if(tab > 0){//
                         
                         dom.add(
                             " ".repeat(tab) +
@@ -593,63 +593,21 @@ public class commit implements Painel_2{
                             )
                         );
                         
-                    }//if(tab > 0) - 1 de 3
-                    
-                } else if(new Link(value).Val()){//if(Texto.OnlyChar(text.get(i), new char[]{'_','-'}))
-                    
-                    if(tab > 0){// - 2 de 3
-                        
-                        dom.add(
-                            " ".repeat(tab) +
-                            Reg.Tab(
-                                initial + value,
-                                ended,
-                                max + initial.length() + 1
-                            )
-                        );
-                        
-                    } else {//if(tab > 0) - 2 de 3
-                        
-                        dom.add(
-                            Reg.Tab(
-                                initial + value,
-                                ended,
-                                max + initial.length() + 1
-                            )
-                        );
-                        
-                    }//if(tab > 0) - 2 de 3
+                    }//if(tab > 0)
                     
                 } else {//if(Texto.OnlyChar(text.get(i), new char[]{'_','-'}))
                     
-                    if(tab > 0){// - 3 de 3
-                        
-                        dom.add(
-                            " ".repeat(tab) +
-                            Reg.Tab(
-                                initial + Texto.text(
-                                    value,
-                                    new char[]{'|','\\','/','_','-'}
-                                ),
-                                ended,
-                                max + initial.length() + 1
-                            )
-                        );
-                        
-                    } else {//if(tab > 0) - 3 de 3
-                        
-                        dom.add(
-                            Reg.Tab(
-                                initial + Texto.text(
-                                    value,
-                                    new char[]{'|','\\','/','_','-'}
-                                ),
-                                ended,
-                                max + initial.length() + 1
-                            )
-                        );
-                        
-                    }//if(tab > 0) - 3 de 3
+                    var lim = "";
+                    
+                    if(tab > 0) lim += " ".repeat(tab);
+                    
+                    lim += Reg.Tab(
+                        initial + Texto.text(value),
+                        ended,
+                        max + initial.length() + 1
+                    );
+                    
+                    dom.add(lim);
                     
                 }//if(Texto.OnlyChar(text.get(i), new char[]{'_','-'}))
                 
@@ -753,7 +711,7 @@ public class commit implements Painel_2{
                     
                 } else {//if(Texto.text(txt).isBlank())
                     
-                    if(line){text.add(""); line = false;}
+                    if(line) {text.add(""); line = false;}
                     
                     var tem = Texto.phrase(txt, true);
                     
@@ -763,30 +721,42 @@ public class commit implements Painel_2{
                         
                         for(String t : tem){
                             
-                            var option1 = this.line(t);
-                            
-                            var option2 = Texto.OnlyChar(
-                                t, new char[]{'/','\\','_','-','*'}
-                            );
-                            
-                            if(option1 || option2){
-                                
-                                if(!add.isBlank()){
-                                    
-                                    if(!this.OptionEndAdd(add).isBlank())
-                                    {text.add(this.OptionEndAdd(add));}
-                                    
-                                    add = "";
-                                    
-                                }//if(!add.isBlank())
-                                
-                            } else {//if(option1 || option2)
+                            if(t.length() == 1){
                                 
                                 if(!add.isBlank()) add += " ";
                                 
                                 add += t;
                                 
-                            }//if(option1 || option2)
+                            }////if(t.length() == 1)
+                            
+                            if(t.length() > 1){
+                                
+                                var option1 = this.line(t);
+                                
+                                var option2 = Texto.OnlyChar(
+                                    t, new char[]{'/','\\','_','-','*'}
+                                );
+                                
+                                if(option1 || option2){
+                                    
+                                    if(!add.isBlank()){
+                                        
+                                        if(!this.OptionEndAdd(add).isBlank())
+                                        {text.add(this.OptionEndAdd(add));}
+                                        
+                                        add = "";
+                                        
+                                    }//if(!add.isBlank())
+                                    
+                                } else {//if(option1 || option2)
+                                    
+                                    if(!add.isBlank()) add += " ";
+                                    
+                                    add += t;
+                                    
+                                }//if(option1 || option2)
+                                
+                            }//if(t.length() > 1)
                             
                         }//for(String t : tem)
                         
@@ -798,7 +768,7 @@ public class commit implements Painel_2{
                     
                     if(insert == this.tema.size()-1){
                         
-                        text.add(Texto.remove(this.OptionEndAdd(add), '"'));
+                        text.add(Texto.remove(add, '"'));
                         
                     } else {//if(insert == this.tema.size()-1)
                         
@@ -809,7 +779,7 @@ public class commit implements Painel_2{
                     add = "";
                     
                 }//if(!add.isBlank())
-            
+                
             }//for(var insert = 0; insert < this.tema.size(); insert++)
             
         }//if(this.tema.size() > 1)
@@ -979,12 +949,12 @@ public class commit implements Painel_2{
         
         d.add(new Domain(0,"Sair"));
         d.add(new Domain(1,"Criar git COMMIT"));
-        d.add(new Domain(2,this.Option_3_7(0)));
-        d.add(new Domain(3,this.Option_3_7(1)));
-        d.add(new Domain(4,this.Option_3_7(2)));
-        d.add(new Domain(5,this.Option_3_7(3)));
-        d.add(new Domain(6,this.Option_3_7(4)));
-        d.add(new Domain(7,this.Option_3_7(5)));
+        d.add(new Domain(2,this.Option_2_7(0)));
+        d.add(new Domain(3,this.Option_2_7(1)));
+        d.add(new Domain(4,this.Option_2_7(2)));
+        d.add(new Domain(5,this.Option_2_7(3)));
+        d.add(new Domain(6,this.Option_2_7(4)));
+        d.add(new Domain(7,this.Option_2_7(5)));
         d.add(new Domain(8,"Criar arquivo de texto"));
         
         return d;

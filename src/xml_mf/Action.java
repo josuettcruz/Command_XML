@@ -893,14 +893,7 @@ public class Action {
     
     private static String session_ComboBox_op1_line(String line){
         
-        /* Ter, 07:43 08 12 2026                                      **
-        **                                                            **
-        ** ---------------------------------------------------------- **
-        **                                                            **
-        ** Consulta Web:                                              **
-        **                                                            **
-        ** ---------------------------------------------------------- **
-        **                                                            **
+        /* Consulta Web:                                              **
         ** W3Schools Online Web Tutorials                             **
         ** https://www.w3schools.com/                                 **
         **                                                            **
@@ -912,27 +905,21 @@ public class Action {
         ** ---------------------------------------------------------- **
         **                                                            **
         ** Nomes de entidades HTML5 por                               **
-        ** https://www.w3schools.com/charsets/ref_html_entities_l.asp **
+        ** https://www.w3schools.com/charsets/ref html entities l.asp **
         **                                                            **
         ** ---------------------------------------------------------- **
         **                                                            **
         ** Nomes de entidades HTML5 por                               **
-        ** https://www.w3schools.com/charsets/ref_html_entities_r.asp **
+        ** https://www.w3schools.com/charsets/ref html entities r.asp **
         **                                                            **
         ** ---------------------------------------------------------- **
         **                                                            **
-        ** final String left                                          **
-        ** "{{#8220}}";                                               **
-        ** lduquo                                                     **
-        ** "&#8220;"                                                  **
+        ** LDIQUO: "&#8220;"                                          **
         ** https://www.w3schools.com/charsets/tryit.asp?deci=8220     **
         **                                                            **
         ** ---------------------------------------------------------- **
         **                                                            **
-        ** final String right                                         **
-        ** "{{#8221}}";                                               **
-        ** rdquo                                                      **
-        ** "&#8221;"                                                  **
+        ** RDUQUO: "&#8221;"                                          **
         ** https://www.w3schools.com/charsets/tryit.asp?deci=8221     **
         **                                                            **
         ** ---------------------------------------------------------- **
