@@ -1434,6 +1434,20 @@ public class Action {
     )
     {
         
+        /* 18:57 08/12/2026            **
+        **                             **
+        ** --------------------------- **
+        **                             **
+        ** É importante revisar        **
+        ** o código dessa função       **
+        ** pois foram corrigidos       **
+        ** erros lógicos nele          **
+        ** e pode haver inconsistência **
+        ** com o que havia sido        **
+        ** planejado inicialmente.     */
+        
+        var valid = false;
+        
         Data d = new Data();
         Hora h = new Hora(true);
         
@@ -1450,6 +1464,8 @@ public class Action {
             var e = doc.Save(arq);
             
             if(e.Val()){
+                
+                valid = true;
                 
                 if(Reg.java){
                     
@@ -1554,6 +1570,8 @@ public class Action {
             
             if(e.Val()){
                 
+                valid = true;
+                
                 if(Reg.java){
                     
                     System.out.print(h.TimerGood(false));
@@ -1571,40 +1589,77 @@ public class Action {
             
         }//if(Arq.Dir(doc.Local(), true))
         
-        var read = xml().learn();
-        
-        List<String> node = new ArrayList();
-        
-        for(xml_config_one o : read) node.add(o.Local());
-        
-        var cod = Order.Proc(node, doc.Local());
-        
-        xml_config_one rew;
-        
-        if(!read.isEmpty() && cod >= 0 && cod < read.size()){
+        if(valid){
             
-            xml().Del(cod);
+            var form = false;
             
-            rew = xml().learn().get(cod);
+            var read = xml().learn();
             
-            rew.newTitle(one.getTitle());
+            List<String> node = new ArrayList();
             
-            rew.Update();
+            for(xml_config_one o : read) node.add(o.Local());
             
-        } else {//if(!read.isEmpty() && cod >= 0 && cod < read.size())
+            var cod = Order.Proc(node, doc.Local());
             
-            rew = new xml_config_one(
-                doc.getTitle(),
-                doc.Local()
-            );
+            if(!read.isEmpty() && cod >= 0 && cod < read.size()){
+                
+                xml().Del(cod);
+                
+                xml_config_one rew = xml().learn().get(cod);
+                
+                rew.newTitle(one.getTitle());
+
+                rew.Update();
+                
+                xml().Add(rew);
+
+            } else {//if(!read.isEmpty() && cod >= 0 && cod < read.size())
+                
+                xml().Add(
+                    new xml_config_one(
+                        doc.getTitle(),
+                        doc.Local()
+                    )
+                );
+                
+            }//if(!read.isEmpty() && cod >= 0 && cod < read.size())
+
+            var ok = xml().Save(new Arq(xml_config()));
+
+            if(ok.Val()){
+                
+                form = true;
+                
+            } else {//if(ok.Val())
+                
+                Err(ok.Type(), ok.Message());
+                
+            }//if(ok.Val())
             
-        }//if(!read.isEmpty() && cod >= 0 && cod < read.size())
-        
-        xml().Add(rew);
-        
-        var ok = xml().Save(new Arq(xml_config()));
-        
-        if(!ok.Val()) Err(ok.Type(), ok.Message());
+            if(form){
+                
+                ReadWrite(doc);
+                
+            } else {//if(form)
+                
+                String prt[] = new String[3];
+                
+                for(var i = 0; i < prt.length; i++) prt[i] = "";
+                
+                prt[0] += new Hora(true).TimerGood(false);
+                prt[0] += " - ";
+                prt[0] += Hora.Good();
+                
+                prt[1] += "Falha na função:";
+                
+                prt[2] += "private static void session_save(xml_document doc, x";
+                prt[2] += "ml_document_one one, String title)";
+                
+                for(String println : prt) System.err.println(println);
+                
+            }//if(form)
+
+        }//if(valid)
         
     }//session_save
     
