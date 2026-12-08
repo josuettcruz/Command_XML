@@ -700,10 +700,7 @@ public class Action {
         
         if(cond && Texto.phrase(text, true).size() == 1){
             
-            return text.toUpperCase()
-                + new Data().Load()
-                + " - "
-                + new Hora(true).Timer();
+            return text.toUpperCase();
             
         } else if(cond){//if(cond && Texto.phrase(text, true).size() == 1)
             
