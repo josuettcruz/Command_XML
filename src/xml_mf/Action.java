@@ -957,23 +957,16 @@ public class Action {
                     switch(t.charAt(i)){
                         
                         case '\'' ->{
+
+                            if(!cont && i == 0) txt += left;
                             
-                            if(!cont){
-                                
-                                if(i == 0) txt += left;
-                                
-                                if(i == t.length()-1) txt += right;
-                                
-                            }//if(!cont)
+                            if(!cont && i == t.length()-1) txt += right;
+                            
+                            if(i > 0 && i < t.length()-1) txt += "'";
                             
                         }//case '\''
                         
-                        default ->{
-                            
-                            if(text.charAt(i) != '"' && !cont)
-                            {txt += t.charAt(i);}
-                            
-                        }//default
+                        default -> txt += t.charAt(i);
                         
                     }//switch(t.charAt(i))
                     
