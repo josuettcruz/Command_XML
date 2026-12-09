@@ -1441,18 +1441,6 @@ public class Action {
     )
     {
         
-        /* 18:57 08/12/2026            **
-        **                             **
-        ** --------------------------- **
-        **                             **
-        ** É importante revisar        **
-        ** o código dessa função       **
-        ** pois foram corrigidos       **
-        ** erros lógicos nele          **
-        ** e pode haver inconsistência **
-        ** com o que havia sido        **
-        ** planejado inicialmente.     */
-        
         var valid = false;
         
         Data d = new Data();
