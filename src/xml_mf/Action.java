@@ -398,7 +398,9 @@ public class Action {
             
         } else {//if(f.Val())
             
-            controller.p1s(new folder_xml(xml(), MyFont(), f.msg().get(0)));
+            controller.p1s(
+                new folder_xml(xml(), MyFont(), Texto.Join(f.msg(), ' ', true))
+            );
             
         }//if(f.Val())
         
@@ -414,7 +416,9 @@ public class Action {
             
         } else {//if(f.Val())
             
-            controller.p1s(new ReadWrite(doc, MyFont(), f.msg().get(0)));
+            controller.p1s(
+                new ReadWrite(doc, MyFont(), Texto.Join(f.msg(), ' ', true))
+            );
             
         }//if(f.Val())
         
@@ -437,7 +441,17 @@ public class Action {
             
             var dat = one;
             
-            dat.setTitle(f.msg().get(0));
+            List<String> text = new ArrayList();
+            
+            text.addAll(f.msg());
+            
+            if(one.getText().size() == 1)
+            {text.add(one.getText().get(0));}
+            
+            if(one.getText().size() > 1)
+            {text.addAll(one.getText());}
+            
+            dat.setText(text);
             
             controller.p3(new session(doc, dat, MyFont()));
             
