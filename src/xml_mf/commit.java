@@ -265,27 +265,7 @@ public class commit implements Painel_2{
         txt += new Data().DataAbreviada(true);
         txt += " -- ";
         
-        if(Hora.code(20, 58, 45, true)){//if Hora
-            
-            txt += new Hora(true).TimerGood(true);
-            
-        } else if(Hora.code(18, 59, 30, true)){//if Hora
-            
-            txt += new Hora(true).TimerGood(false);
-            
-        } else if(Hora.code(12, 00, 59, true)){//if Hora
-            
-            txt += new Hora(true).Timer();
-            
-        } else if(Hora.code(7, 30, 30, true)){//if Hora
-            
-            txt += new Hora(true).TimerGood(false);
-            
-        } else {//if Hora
-            
-            txt += new Hora(false).Timer();
-            
-        }//if Hora
+        txt += new Hora(Hora.code(7, 15, 30, true)).TimerGood(false);
         
         if(text.size() == 1){
             
