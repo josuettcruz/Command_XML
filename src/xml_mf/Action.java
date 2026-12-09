@@ -1633,7 +1633,7 @@ public class Action {
         
     }//session_save
     
-    private static void session_open(
+    private static void session_open_file(
         xml_document doc,
         Read r
     ){
@@ -1798,7 +1798,7 @@ public class Action {
                 
                 if(text.length() >= 3){
                     
-                    session_open(doc, r);
+                    session_open_file(doc, r);
                     next = false;
                     
                 }//if(text.length() >= 3)
