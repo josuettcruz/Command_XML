@@ -1640,15 +1640,11 @@ public class Action {
         
         var sub = 0;
         
-        var x = 1;
-        
-        do{
+        for(var x = 1; x <= r.Max(); x++){
             
             if(new Action_session_open(r.Read(x)).Val(true)) sub++;
             
-            x++;
-            
-        }while(x > 1 && x <= r.Max());
+        }//for(var x = 1; x <= r.Max(); x++)
         
         List<String> txt = new ArrayList();
         
@@ -1672,7 +1668,7 @@ public class Action {
             
             case 1 ->{
                 
-                x = 1;
+                var x = 1;
                 
                 do{
                     
@@ -1710,7 +1706,7 @@ public class Action {
                 
                 var dat = doc;
                 
-                x = 1;
+                var x = 1;
                 
                 do{
                     
