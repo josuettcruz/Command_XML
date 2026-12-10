@@ -74,6 +74,44 @@ public class Action {
     
     public static void Init(){
         
+        Wait();
+        
+        /* 13:43 10/12/2026   **
+        **                    **
+        ** ------------------ **
+        **                    **
+        ** O código à baixo   **
+        ** é o que deverá     **
+        ** ser executado      **
+        ** assim que o código **
+        ** estiver pronto!    **
+        
+        try{
+            
+            Execute();
+            
+        }catch(Exception e){//throw
+            
+            if(Reg.java) System.err.println(e.getMessage());
+            
+            Wait();
+            
+        }//throw
+        
+        ** 13:44 10/12/2026   **
+        **                    **
+        ** ------------------ **
+        **                    **
+        ** O código à cima    **
+        ** é o que deverá     **
+        ** ser executado      **
+        ** assim que o código **
+        ** estiver pronto!    */
+        
+    }//Init()
+    
+    private static void Wait(){
+        
         if(Arq.Dir(xml_config(), false)){
             
             List<String> msg = new ArrayList();
@@ -177,14 +215,9 @@ public class Action {
             
         }//if(Arq.Dir(xml_config(), false))
         
-        /* Aviso!                                               **
-        ** linhas de código à baixo                             **
-        ** deverão ser preservadas.                             **
-        ** ---------------------------------------------------- **
-        ** Pois elas deverão retornar                           **
-        ** assim que a função:                                  **
-        ** "public static void folder xml submit(String input)" **
-        ** Tiver a sua linha de código escrita.                 **
+    }//Wait()
+    
+    private static void Execute(){
             
         Arq a = new Arq(xml_config());
         
@@ -226,16 +259,7 @@ public class Action {
             
         }//if(a.Val())
         
-        ** Aviso!                                               **
-        ** linhas de código à cima                              **
-        ** deverão ser preservadas.                             **
-        ** ---------------------------------------------------- **
-        ** Pois elas deverão retornar                           **
-        ** assim que a função:                                  **
-        ** "public static void folder xml submit(String input)" **
-        ** Tiver a sua linha de código escrita.                 */
-        
-    }//Init()
+    }//Execute()
     
     private static List<String> Doc(){
         
