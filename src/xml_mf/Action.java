@@ -189,6 +189,8 @@ public class Action {
                 for(var id = 1; id <= r.Max(); id++)
                 {Reg.Print("\"" + Texto.text(r.Read(id)), "\"", tab);}
                 
+                System.out.println();
+                
             } else {//if(controller.Msg(msg.get(0), msg, true))
                 
                 for(String err : msg) System.err.println(err);
@@ -245,7 +247,7 @@ public class Action {
             
             if(open){
                 
-                Action.folder_xml(x);
+                folder_xml(x);
                 
             } else {//if(open)
                 
@@ -465,17 +467,7 @@ public class Action {
             
             var dat = one;
             
-            List<String> text = new ArrayList();
-            
-            text.addAll(f.msg());
-            
-            if(one.getText().size() == 1)
-            {text.add(one.getText().get(0));}
-            
-            if(one.getText().size() > 1)
-            {text.addAll(one.getText());}
-            
-            dat.setText(text);
+            dat.setTitle(Texto.Join(f.msg(), ' ', true));
             
             controller.p3(new session(doc, dat, MyFont()));
             
@@ -712,7 +704,7 @@ public class Action {
                 
                 tab++;
                 
-                for(var i = 0; i < print.length || i < println.length; i++)
+                for(var i = 0; i < print.length && i < println.length; i++)
                 {System.err.println(Reg.Tab(print[i],println[i],tab));}
                 
             }//if(Reg.java)
@@ -990,25 +982,31 @@ public class Action {
                 
                 final var t = Texto.remove(text, '"');
                 
-                for(var i = 0; i < t.length(); i++){
+                if(t.length() == 1) txt += t;
+                
+                if(t.length() > 1){
                     
-                    switch(t.charAt(i)){
+                    for(var i = 0; i < t.length(); i++){
                         
-                        case '\'' ->{
-
-                            if(!cont && i == 0) txt += left;
+                        switch(t.charAt(i)){
                             
-                            if(!cont && i == t.length()-1) txt += right;
+                            case '\'' ->{
+                                
+                                if(!cont && i == 0) txt += left;
+                                
+                                if(!cont && i == t.length()-1) txt += right;
+                                
+                                if(i > 0 && i < t.length()-1) txt += "'";
+                                
+                            }//case '\''
                             
-                            if(i > 0 && i < t.length()-1) txt += "'";
+                            default -> txt += t.charAt(i);
                             
-                        }//case '\''
+                        }//switch(t.charAt(i))
                         
-                        default -> txt += t.charAt(i);
-                        
-                    }//switch(t.charAt(i))
+                    }//for(var i = 0; i < text.length(); i++)
                     
-                }//for(var i = 0; i < text.length(); i++)
+                }//if(t.length() > 1)
                 
                 if(cont) txt += right;
                 
@@ -1053,7 +1051,7 @@ public class Action {
                         
                         switch(txt.charAt(y)){
                             
-                            case '\'' -> duo = true;
+                            case '\'' -> {if(y > 0) duo = true;}
                             
                             default ->{
                                 
@@ -1525,8 +1523,6 @@ public class Action {
                 
             }//if(xml().Windows() && Arq.Dir(win))
             
-            var t = Texto.phrase(Texto.arq_no_extension(doc.getTitle()), true);
-            
             con += "Arq - ";
             con += d.Load();
             con += " - ";
@@ -1541,6 +1537,8 @@ public class Action {
                 con += "s";
                 
             }//if(h.Sec() > 0)
+            
+            var t = Texto.phrase(Texto.arq_no_extension(doc.getTitle()), true);
             
             if(!t.isEmpty()){
                 
@@ -1682,7 +1680,15 @@ public class Action {
                 
                 var t2 = Texto.substring(t1, '.', true);
                 
-                t = Texto.title(t2);
+                if(Texto.phrase(t2).size() > 1){
+                    
+                    t = Texto.title(t2);
+                    
+                } else {//if(Texto.phrase(t2).size() > 1)
+                    
+                    t = t2.toUpperCase();
+                    
+                }//if(Texto.phrase(t2).size() > 1)
                 
                 txt.addAll(Arrays.asList(r.Read().split("\n")));
                 
@@ -1726,7 +1732,15 @@ public class Action {
                 
                 var t2 = Texto.substring(t1, '.', true);
                 
-                t = Texto.title(t2);
+                if(Texto.phrase(t2).size() > 1){
+                    
+                    t = Texto.title(t2);
+                    
+                } else {//if(Texto.phrase(t2).size() > 1)
+                    
+                    t = t2.toUpperCase();
+                    
+                }//if(Texto.phrase(t2).size() > 1)
                 
                 var dat = doc;
                 
