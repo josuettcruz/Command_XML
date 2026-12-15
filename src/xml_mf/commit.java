@@ -16,10 +16,22 @@ import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.List;
 
-/**
- *
- * @author josue
- */
+/* 10:52 15/12/2026                                         **
+** "public class commit implements Painel 2"                **
+**                                                          **
+** -------------------------------------------------------- **
+**                                                          **
+** Existe algumas inconsistências nessa classe              **
+**                                                          **
+** -------------------------------------------------------- **
+**                                                          **
+** Melhorar essa classe,                                    **
+** vai interferir no objetivo principal do projeto.         **
+**                                                          **
+** -------------------------------------------------------- **
+**                                                          **
+** Então é melhor deixar para melhorá-la assim que terminar **
+** o projeto.                                               */
 public class commit implements Painel_2{
     
     private List<String> tema;
