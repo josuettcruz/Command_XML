@@ -1047,15 +1047,47 @@ public class Action {
                     
                     var duo = false;
                     
-                    for(var y = 0; y < txt.length(); y++){
+                    var t = Texto.remove(txt, '"');
+                    
+                    if(t.length() == 1){
                         
-                        switch(txt.charAt(y)){
+                        if(t.equalsIgnoreCase("'") && cont > 0){
                             
-                            case '\'' -> {if(y > 0) duo = true;}
+       /* W3Schools Online Web Tutorials                                      **
+       **                                                                     **
+       ** ------------------------------------------------------------------- **
+       **                                                                     **
+       ** UTF-8 Enclosed Ideographics                                         **
+       ** https://www.w3schools.com/charsets/ref utf enclosed ideographic.asp **
+       **                                                                     **
+       ** ------------------------------------------------------------------- **
+       **                                                                     **
+       ** &#127529;                                                           **
+       ** https://www.w3schools.com/charsets/tryit.asp?deci=127529            */
                             
-                            default ->{
+                            text += "{{#127529}}";
+                            
+                        } else if(t.equalsIgnoreCase("'")){//if(t.equalsIgnor...
+                            
+                            text += "|";
+                            
+                        } else {//if(t.equalsIgnoreCase("'") && cont > 0)
+                            
+                            text += t;
+                            
+                        }//if(t.equalsIgnoreCase("'") && cont > 0)
+                        
+                    }//if(t.length() == 1)
+                    
+                    if(t.length() > 1){
+                        
+                        for(var y = 0; y < t.length(); y++){
+                            
+                            switch(t.charAt(y)){
                                 
-                                if(txt.charAt(y) != '"'){
+                                case '\'' -> {if(y > 0) {duo = true;}}
+                                
+                                default ->{
                                     
                                     if(duo){
                                         
@@ -1064,15 +1096,15 @@ public class Action {
                                         
                                     }//if(duo)
                                     
-                                    text += txt.charAt(y);
+                                    text += t.charAt(y);
+                                    
+                                }//default
                                 
-                                }//if(txt.charAt(y) != '"')
-                                
-                            }//default
+                            }//switch(txt.charAt(y))
                             
-                        }//switch(txt.charAt(y))
+                        }//for(var y = 0; y < t.length(); y++)
                         
-                    }//for(var y = 0; y < txt.length(); y++)
+                    }//if(t.length() > 1)
                     
                     switch(cont){
                         
@@ -1643,7 +1675,7 @@ public class Action {
 
             if(ok.Val()){
                 
-                ReadWrite(doc);
+                controller.p1s(new ReadWrite(doc, MyFont()));
                 
             } else {//if(ok.Val())
                 
@@ -1692,7 +1724,13 @@ public class Action {
                 
                 txt.addAll(Arrays.asList(r.Read().split("\n")));
                 
-                Action.session(doc, new Object_xml_document_one(txt, t).Doc());
+                controller.p3(
+                    new session(
+                        doc,
+                        new Object_xml_document_one(txt, t).Doc(),
+                        MyFont()
+                    )
+                );
                 
             }//case 0
             
@@ -1722,7 +1760,13 @@ public class Action {
                     
                 }while(x > 1 && x <= r.Max());
                 
-                session(doc, new Object_xml_document_one(txt, t).Doc());
+                controller.p3(
+                    new session(
+                        doc,
+                        new Object_xml_document_one(txt, t).Doc(),
+                        MyFont()
+                    )
+                );
                 
             }//case 1
             
@@ -1796,7 +1840,7 @@ public class Action {
                     
                     if(b.Val()){
                         
-                        ReadWrite(dat);
+                        controller.p1s(new ReadWrite(dat, MyFont()));
                         
                     } else {//if(b.Val())
                         
@@ -2371,24 +2415,27 @@ public class Action {
     
     public static void folder_xml_submit(String input){
         
-        /* Nesta linha de código:                **
-        ** A função deverá ser acionada          **
-        ** quando houver um texto escrito no     **
-        ** formulário: "Folder XML"              **
-        ** ------------------------------------- **
-        ** A sua função deverá ser:              **
-        ** Criar um arquivo na pasta             **
-        ** Documentos ou na pasta principal      **
-        ** Se não houver                         **
-        ** 'BARRA' OU 'contra-barra'             **
-        ** no texto.                             **
-        ** ------------------------------------- **
-        ** Caso haja:                            **
-        ** Deverá verificar se o texto           **
-        ** digitado no formulário:               **
-        ** CORRESPONDE À UM ENDEREÇO DE ARQUIVO  **
-        ** e se esse endereço não entra na pasta **
-        ** desse projeto Java                    */
+        /* Nesta linha de código:                     **
+        ** A função deverá ser acionada quando houver **
+        ** um texto escrito no formulário:            **
+        ** "Folder XML"                               **
+        **                                            **
+        ** ------------------------------------------ **
+        **                                            **
+        ** A sua função deverá ser:                   **
+        ** Criar um arquivo na pasta                  **
+        ** Documentos ou na pasta principal           **
+        ** Se não houver:                             **
+        ** 'BARRA' OU 'contra-barra' no texto.        **
+        **                                            **
+        ** ------------------------------------------ **
+        **                                            **
+        ** Caso haja:                                 **
+        ** Deverá verificar se o texto                **
+        ** digitado no formulário:                    **
+        ** CORRESPONDE À UM ENDEREÇO DE ARQUIVO       **
+        ** e se esse endereço não entra na pasta      **
+        ** desse projeto Java...                      */
         
     }//folder_xml_submit(String input)
     
