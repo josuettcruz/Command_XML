@@ -161,7 +161,7 @@ public class DeletDocumentNot implements Painel_2{
                     
                     if(cod.isEmpty()){
                         
-                        Action.folder_xml();
+                        Action.folder_xml(true);
                         
                     } else {//if(cod.isEmpty())
                         
@@ -177,7 +177,7 @@ public class DeletDocumentNot implements Painel_2{
                             
                         }//if(cod.size() == 1)
                         
-                        Action.folder_xml();
+                        Action.folder_xml(true);
                         
                     }//if(cod.isEmpty())
                     
@@ -208,7 +208,7 @@ public class DeletDocumentNot implements Painel_2{
                     
                     if(cod.isEmpty()){
                         
-                        Action.folder_xml();
+                        Action.folder_xml(true);
                         
                     } else {//if(cod.isEmpty())
                         
@@ -224,13 +224,13 @@ public class DeletDocumentNot implements Painel_2{
                             
                         }//if(cod.size() == 1)
                         
-                        Action.folder_xml();
+                        Action.folder_xml(true);
                         
                     }//if(cod.isEmpty())
                     
                 }//case del, backspace
                 
-                case cancel, enter -> Action.folder_xml();
+                case cancel, enter -> Action.folder_xml(true);
                 
             }//switch(op)
             

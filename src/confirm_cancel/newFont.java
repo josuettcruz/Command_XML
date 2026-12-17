@@ -161,7 +161,7 @@ public class newFont implements Painel_2{
                     
                 } else {//if(xml == null)
                     
-                    Action.folder_xml();
+                    Action.folder_xml(true);
                     
                 }//if(xml == null)
                 

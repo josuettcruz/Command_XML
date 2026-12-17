@@ -2566,6 +2566,12 @@ public class Action {
     
     }//folder_xml(xml_config xml)
     
-    public static void folder_xml(){folder_xml(xml());}
+    public static void folder_xml(boolean save){
+        
+        if(save) xml().Save(new Arq(Action.xml_config()));
+        
+        folder_xml(xml());
+    
+    }//folder_xml(boolean save)
     
 }//Action
