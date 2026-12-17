@@ -2550,7 +2550,7 @@ public class Action {
         
     }//folder_xml_submit(Domain menu, String input)
     
-    public static void folder_xml(xml_config xml){
+    private static void folder_xml(xml_config xml){
         
         Arq reset = new Arq(xml_config());
         
@@ -2566,10 +2566,6 @@ public class Action {
     
     }//folder_xml(xml_config xml)
     
-    public static void folder_xml(){
-        
-        folder_xml(xml());
-    
-    }//folder_xml()
+    public static void folder_xml(){folder_xml(xml());}
     
 }//Action

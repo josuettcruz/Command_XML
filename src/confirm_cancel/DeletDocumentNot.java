@@ -177,7 +177,7 @@ public class DeletDocumentNot implements Painel_2{
                             
                         }//if(cod.size() == 1)
                         
-                        Action.folder_xml(doc);
+                        Action.folder_xml();
                         
                     }//if(cod.isEmpty())
                     
@@ -224,7 +224,7 @@ public class DeletDocumentNot implements Painel_2{
                             
                         }//if(cod.size() == 1)
                         
-                        Action.folder_xml(new_xml);
+                        Action.folder_xml();
                         
                     }//if(cod.isEmpty())
                     
