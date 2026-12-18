@@ -1149,7 +1149,7 @@ public class Action {
             
         }//if(tema.size() > 1)
         
-        return Texto.Join(val, ' ', true);
+        return new Link(line).Val() ? line : Texto.Join(val, ' ', true);
         
     }//session_ComboBox_op1_line(String line)
     
