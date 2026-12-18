@@ -2550,36 +2550,46 @@ public class Action {
         
     }//folder_xml_submit(Domain menu, String input)
     
-    public static void folder_xml(xml_config xml){
+    public static void folder_xml(xml_config xml_val){
         
         Arq reset = new Arq(xml_config());
         
         if(reset.Val()){
             
-            controller.p1s(new folder_xml(xml,MyFont()));
+            var user = xml_val.Save(reset);
+            
+            if(user.Val()){
+                
+                controller.p1s(new folder_xml(xml_val,MyFont()));
+                
+            } else {//if(user.Val())
+                
+                Err(user.Type(), user.Message());
+                
+            }//if(user.Val())
             
         } else {//if(reset.Val())
             
             Err(reset.Type(), reset.Message());
             
         }//if(reset.Val())
-    
+        
     }//folder_xml(xml_config xml)
     
     public static void folder_xml(){
         
         Arq reset = new Arq(xml_config());
         
-        if(reset.Val()){
+        if(xml_val()){
             
             controller.p1s(new folder_xml(xml(),MyFont()));
             
-        } else {//if(reset.Val())
+        } else {//if(xml_val())
             
             Err(reset.Type(), reset.Message());
             
-        }//if(reset.Val())
-    
+        }//if(xml_val())
+        
     }//folder_xml()
     
 }//Action
