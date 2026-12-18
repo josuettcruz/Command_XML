@@ -2550,7 +2550,7 @@ public class Action {
         
     }//folder_xml_submit(Domain menu, String input)
     
-    private static void folder_xml(xml_config xml){
+    public static void folder_xml(xml_config xml){
         
         Arq reset = new Arq(xml_config());
         
@@ -2566,12 +2566,20 @@ public class Action {
     
     }//folder_xml(xml_config xml)
     
-    public static void folder_xml(boolean save){
+    public static void folder_xml(){
         
-        if(save) xml().Save(new Arq(Action.xml_config()));
+        Arq reset = new Arq(xml_config());
         
-        folder_xml(xml());
+        if(reset.Val()){
+            
+            controller.p1s(new folder_xml(xml(),MyFont()));
+            
+        } else {//if(reset.Val())
+            
+            Err(reset.Type(), reset.Message());
+            
+        }//if(reset.Val())
     
-    }//folder_xml(boolean save)
+    }//folder_xml()
     
 }//Action
